@@ -28,6 +28,11 @@ import {
   getCentileCurve,
   checkBiometryUnitHint,
 } from '../utils/fetalGrowth';
+import {
+  flagUmbilicalDoppler,
+  flagUrineDipstick,
+  UrineDipstickLevel,
+} from '../utils/obstetricEngine';
 import { FetalMetricKey } from '../data/intergrowthReference';
 import { UltrasoundCameraModal } from './UltrasoundCameraModal';
 import { PdfExportModal } from './PdfExportModal';
@@ -177,6 +182,12 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
   const [efwGrams, setEfwGrams] = useState('');
   const [fetalHeartRate, setFetalHeartRate] = useState('');
   const [afiCm, setAfiCm] = useState('');
+  const [umbASd, setUmbASd] = useState('');
+  const [umbAPi, setUmbAPi] = useState('');
+  const [umbARi, setUmbARi] = useState('');
+  const [mcaPi, setMcaPi] = useState('');
+  const [urineProtein, setUrineProtein] = useState<UrineDipstickLevel>('neg');
+  const [urineGlucose, setUrineGlucose] = useState<UrineDipstickLevel>('neg');
   const [doctorNotes, setDoctorNotes] = useState('');
   const [photoDataUrl, setPhotoDataUrl] = useState('');
   const [newQuestionText, setNewQuestionText] = useState('');
@@ -218,6 +229,12 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
     setEfwGrams('');
     setFetalHeartRate('');
     setAfiCm('');
+    setUmbASd('');
+    setUmbAPi('');
+    setUmbARi('');
+    setMcaPi('');
+    setUrineProtein('neg');
+    setUrineGlucose('neg');
     setDoctorNotes('');
     setPhotoDataUrl('');
     setSubScreen('add');
@@ -274,6 +291,12 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
       efwGrams: finalEfw,
       fetalHeartRate: numOrUndef(fetalHeartRate),
       afiCm: numOrUndef(afiCm),
+      umbASd: numOrUndef(umbASd),
+      umbAPi: numOrUndef(umbAPi),
+      umbARi: numOrUndef(umbARi),
+      mcaPi: numOrUndef(mcaPi),
+      urineProtein: urineProtein === 'neg' ? undefined : urineProtein,
+      urineGlucose: urineGlucose === 'neg' ? undefined : urineGlucose,
       doctorAdvice: doctorNotes.trim(),
       photoDataUrl: photoDataUrl || undefined,
       source: 'manual',
@@ -558,6 +581,92 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
           </div>
 
           <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
+            <h2 className="text-sm font-bold text-[#4A3540]">Doppler động mạch rốn</h2>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">S/D</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={umbASd}
+                  onChange={(e) => setUmbASd(e.target.value)}
+                  placeholder="2.5"
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">PI</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={umbAPi}
+                  onChange={(e) => setUmbAPi(e.target.value)}
+                  placeholder="1.1"
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">RI</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={umbARi}
+                  onChange={(e) => setUmbARi(e.target.value)}
+                  placeholder="0.6"
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">MCA PI</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={mcaPi}
+                  onChange={(e) => setMcaPi(e.target.value)}
+                  placeholder="1.5"
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
+            <h2 className="text-sm font-bold text-[#4A3540]">Xét nghiệm nước tiểu</h2>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">Protein</label>
+                <select
+                  value={urineProtein}
+                  onChange={(e) => setUrineProtein(e.target.value as UrineDipstickLevel)}
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                >
+                  <option value="neg">Âm tính</option>
+                  <option value="trace">Vết (trace)</option>
+                  <option value="1+">1+</option>
+                  <option value="2+">2+</option>
+                  <option value="3+">3+</option>
+                  <option value="4+">4+</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">Glucose</label>
+                <select
+                  value={urineGlucose}
+                  onChange={(e) => setUrineGlucose(e.target.value as UrineDipstickLevel)}
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                >
+                  <option value="neg">Âm tính</option>
+                  <option value="trace">Vết (trace)</option>
+                  <option value="1+">1+</option>
+                  <option value="2+">2+</option>
+                  <option value="3+">3+</option>
+                  <option value="4+">4+</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
             <h2 className="text-sm font-bold text-[#4A3540]">Lời dặn của bác sĩ</h2>
             <textarea
               rows={3}
@@ -827,6 +936,75 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
             </div>
           </div>
         </div>
+
+        {(result.umbASd !== undefined || result.umbAPi !== undefined ||
+          result.umbARi !== undefined || result.mcaPi !== undefined) && (() => {
+          const dFlag = flagUmbilicalDoppler(result.gaWeeks, result.umbASd, result.umbAPi);
+          return (
+            <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
+              <h2 className="text-sm font-bold text-[#4A3540]">Doppler động mạch rốn</h2>
+              <div className="grid grid-cols-2 gap-2.5">
+                {result.umbASd !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">S/D</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.umbASd}</span>
+                  </div>
+                )}
+                {result.umbAPi !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">PI</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.umbAPi}</span>
+                  </div>
+                )}
+                {result.umbARi !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">RI</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.umbARi}</span>
+                  </div>
+                )}
+                {result.mcaPi !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">MCA PI</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.mcaPi}</span>
+                  </div>
+                )}
+              </div>
+              {dFlag.abnormal && (
+                <p className="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2">
+                  {dFlag.message}
+                </p>
+              )}
+            </div>
+          );
+        })()}
+
+        {(result.urineProtein !== undefined || result.urineGlucose !== undefined) && (() => {
+          const uFlag = flagUrineDipstick(result.urineProtein, result.urineGlucose);
+          return (
+            <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
+              <h2 className="text-sm font-bold text-[#4A3540]">Xét nghiệm nước tiểu</h2>
+              <div className="grid grid-cols-2 gap-2.5">
+                {result.urineProtein !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">Protein</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.urineProtein}</span>
+                  </div>
+                )}
+                {result.urineGlucose !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">Glucose</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.urineGlucose}</span>
+                  </div>
+                )}
+              </div>
+              {(uFlag.proteinPositive || uFlag.glucosePositive) && (
+                <p className="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2">
+                  {uFlag.message}
+                </p>
+              )}
+            </div>
+          );
+        })()}
 
         {(result.doctorAdvice || result.photoDataUrl) && (
           <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
