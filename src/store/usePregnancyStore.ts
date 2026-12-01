@@ -131,6 +131,12 @@ export interface CheckupResult {
   efwGrams?: number;
   fetalHeartRate?: number;
   afiCm?: number;
+  umbASd?: number;
+  umbAPi?: number;
+  umbARi?: number;
+  mcaPi?: number;
+  urineProtein?: import('../utils/obstetricEngine').UrineDipstickLevel;
+  urineGlucose?: import('../utils/obstetricEngine').UrineDipstickLevel;
   doctorAdvice: string;
   photoDataUrl?: string;
   source: 'manual' | 'ai' | 'doctor';
