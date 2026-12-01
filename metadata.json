@@ -1,0 +1,6 @@
+{
+  "name": "An Tâm — Trợ Lý Thai Kỳ Cho Mẹ Bầu",
+  "description": "Ứng dụng PWA theo dõi thai kỳ, đếm thai máy, công cụ y khoa chuẩn quốc tế, nhật ký kỷ niệm và thai giáo đáng yêu dành cho mẹ bầu Việt Nam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

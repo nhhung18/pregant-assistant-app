@@ -1,0 +1,11 @@
+{
+  "models": [
+    {
+      "fromWeek": 20,
+      "toWeek": 40,
+      "url": "/models/fetus/fetus-30w.glb",
+      "rotation": [0, 0, 0],
+      "fill": 0.95
+    }
+  ]
+}

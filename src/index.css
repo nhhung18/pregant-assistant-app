@@ -1,0 +1,463 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --color-primary: #F8A4B8;
+    --color-primary-light: #FDE2E9;
+    --color-primary-dark: #E8899E;
+    --color-secondary: #D4B8E0;
+    --color-bg-soft: #FFF5F7;
+    --color-bg-card: #FFFFFF;
+    --color-text-main: #4A3540;
+    --color-text-muted: #8B7080;
+    --color-success: #7DC9A0;
+    --color-warning: #F5C87A;
+    --color-danger: #E88B8B;
+  }
+
+  .dark {
+    --color-primary: #F8A4B8;
+    --color-primary-light: #35232D;
+    --color-primary-dark: #E8899E;
+    --color-secondary: #B998C8;
+    --color-bg-soft: #1E141A;
+    --color-bg-card: #2A1D24;
+    --color-text-main: #FDF2F5;
+    --color-text-muted: #C5AAB8;
+    --color-success: #7DC9A0;
+    --color-warning: #F5C87A;
+    --color-danger: #E88B8B;
+  }
+
+  body {
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--color-bg-soft);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* =========================================================
+   AMBIENT LIQUID GLASS CANVAS BACKDROP
+   Soft pastel refraction field so frosted glass panels catch
+   luminous depth while preserving crisp text contrast.
+   ========================================================= */
+.liquid-glass-canvas {
+  background-color: #FFF3F6;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(255, 198, 214, 0.52) 0px, transparent 48%),
+    radial-gradient(at 88% 14%, rgba(218, 192, 240, 0.45) 0px, transparent 50%),
+    radial-gradient(at 78% 76%, rgba(255, 218, 205, 0.42) 0px, transparent 52%),
+    radial-gradient(at 18% 85%, rgba(253, 210, 226, 0.48) 0px, transparent 50%),
+    linear-gradient(160deg, #FFF7F9 0%, #FDF0F6 50%, #F7EFFA 100%);
+  background-attachment: fixed;
+}
+
+.dark .liquid-glass-canvas {
+  background-color: #181015;
+  background-image:
+    radial-gradient(at 14% 10%, rgba(168, 72, 108, 0.28) 0px, transparent 50%),
+    radial-gradient(at 86% 18%, rgba(122, 82, 152, 0.26) 0px, transparent 52%),
+    radial-gradient(at 78% 82%, rgba(154, 78, 100, 0.22) 0px, transparent 52%),
+    radial-gradient(at 16% 84%, rgba(92, 54, 104, 0.24) 0px, transparent 48%),
+    linear-gradient(160deg, #1A1117 0%, #20141C 52%, #19121E 100%);
+  background-attachment: fixed;
+}
+
+/* =========================================================
+   LIQUID GLASS SURFACES (CARDS, PANELS, BARS, MODALS, PILLS)
+   ========================================================= */
+.soft-shadow {
+  box-shadow: 0 6px 24px rgba(232, 137, 158, 0.14);
+}
+
+.dark .soft-shadow {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+}
+
+/* Primary Liquid Glass Card */
+.liquid-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 248, 250, 0.52) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow:
+    0 10px 30px rgba(232, 137, 158, 0.13),
+    0 2px 8px rgba(74, 53, 64, 0.04),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(248, 164, 184, 0.12);
+}
+
+.dark .liquid-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(54, 38, 47, 0.62) 0%,
+    rgba(38, 26, 33, 0.48) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 -1px 1px rgba(248, 164, 184, 0.06);
+}
+
+/* Nested Sub-surface / Inset Glass Panel */
+.liquid-glass-subcard {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 242, 246, 0.42) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    0 2px 10px rgba(232, 137, 158, 0.07);
+}
+
+.dark .liquid-glass-subcard {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 224, 236, 0.04) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* Glass Input Field */
+.liquid-glass-input {
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(248, 164, 184, 0.35);
+  box-shadow: inset 0 1px 2px rgba(74, 53, 64, 0.04);
+}
+
+.dark .liquid-glass-input {
+  background: rgba(24, 16, 21, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+/* Navigation Sidebar & Header Chrome */
+.liquid-glass-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(255, 246, 249, 0.5) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  backdrop-filter: blur(24px) saturate(185%);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 8px 30px rgba(232, 137, 158, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.88);
+}
+
+.dark .liquid-glass-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(46, 32, 40, 0.64) 0%,
+    rgba(32, 22, 28, 0.52) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+/* Floating Liquid Glass Bottom Nav & Audio Pill */
+.liquid-glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 245, 248, 0.42) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(195%);
+  backdrop-filter: blur(24px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow:
+    0 12px 34px rgba(232, 137, 158, 0.2),
+    0 2px 10px rgba(74, 53, 64, 0.06),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
+    inset 0 -1px 2px rgba(248, 164, 184, 0.18);
+}
+
+.dark .liquid-glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(56, 38, 48, 0.62) 0%,
+    rgba(34, 22, 29, 0.48) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.48),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 2px rgba(248, 164, 184, 0.09);
+}
+
+/* Active Sliding Liquid Glass Pill (iOS 26 Style) */
+.liquid-glass-active-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(253, 226, 233, 0.68) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 4px 14px rgba(232, 137, 158, 0.22),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(232, 137, 158, 0.2);
+}
+
+.dark .liquid-glass-active-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 164, 184, 0.32) 0%,
+    rgba(232, 137, 158, 0.18) 100%
+  );
+  border: 1px solid rgba(255, 210, 224, 0.26);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.24);
+}
+
+/* Elevated Liquid Glass Modal Sheet (Ultra-Translucent Crystal Glass) */
+.liquid-glass-modal {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 242, 247, 0.32) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(195%);
+  backdrop-filter: blur(24px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 20px 50px rgba(74, 53, 64, 0.13),
+    0 6px 20px rgba(232, 137, 158, 0.14),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 2px rgba(248, 164, 184, 0.18);
+}
+
+.dark .liquid-glass-modal {
+  background: linear-gradient(
+    160deg,
+    rgba(50, 34, 43, 0.48) 0%,
+    rgba(32, 22, 28, 0.34) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.42),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.22);
+}
+
+/* Soft Translucent Backdrop Overlay for Pop-ups */
+.liquid-glass-backdrop {
+  background: rgba(255, 240, 245, 0.22);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+
+.dark .liquid-glass-backdrop {
+  background: rgba(18, 12, 16, 0.32);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+
+/* Glossy Liquid Glass Rose Accent Banner */
+.liquid-glass-rose {
+  background: linear-gradient(
+    135deg,
+    rgba(248, 164, 184, 0.9) 0%,
+    rgba(232, 137, 158, 0.88) 52%,
+    rgba(212, 184, 224, 0.88) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 12px 32px rgba(232, 137, 158, 0.3),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+}
+
+/* Liquid Glass Pill Button (Matching Journal Section Buttons) */
+.liquid-glass-btn {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 244, 248, 0.52) 100%
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 3px 12px rgba(232, 137, 158, 0.12),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(248, 164, 184, 0.14);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-btn:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(253, 228, 236, 0.72) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 5px 16px rgba(232, 137, 158, 0.18),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+}
+
+.dark .liquid-glass-btn {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 224, 236, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.26),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+}
+
+.dark .liquid-glass-btn:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 164, 184, 0.24) 0%,
+    rgba(232, 137, 158, 0.14) 100%
+  );
+  border-color: rgba(255, 210, 224, 0.26);
+}
+
+/* Primary Rose Tinted Liquid Glass CTA Button */
+.liquid-glass-btn-primary {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 164, 184, 0.92) 0%,
+    rgba(232, 137, 158, 0.88) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  color: #ffffff;
+  box-shadow:
+    0 6px 18px rgba(232, 137, 158, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(190, 95, 118, 0.28);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-btn-primary:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 148, 172, 0.96) 0%,
+    rgba(224, 122, 146, 0.94) 100%
+  );
+  box-shadow:
+    0 8px 22px rgba(232, 137, 158, 0.36),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(248, 164, 184, 0.38);
+  border-radius: 9999px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================
+   AUDIO VISUALIZER EQUALIZER WAVEFORM ANIMATION
+   ========================================================= */
+@keyframes audioWavePulse {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-wave-bar {
+  transform-origin: bottom;
+  animation: audioWavePulse 0.9s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.audio-wave-paused {
+  animation-play-state: paused;
+  transform: scaleY(0.25);
+}
+
+/* =========================================================
+   SMOOTH SKELETON SHIMMER EFFECT (LIQUID GLASS HARMONIZED)
+   ========================================================= */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.liquid-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 164, 184, 0.14) 0%,
+    rgba(255, 255, 255, 0.68) 50%,
+    rgba(248, 164, 184, 0.14) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.dark .liquid-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(248, 164, 184, 0.16) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+
