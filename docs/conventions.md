@@ -1,5 +1,47 @@
 # Quy chuẩn Code & Checklist cho Agent
 
+## 0. Boilerplate component chuẩn
+
+Mọi tab/modal mới đều bắt đầu từ template này:
+
+```tsx
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { IconName } from 'lucide-react';
+import { usePregnancyStore } from '../store/usePregnancyStore';
+import { usePregnancyDating } from '../hooks/usePregnancyDating';
+
+// Spring animation chuẩn toàn app (iOS 26 feel)
+const IOS_SPRING = { type: 'spring' as const, stiffness: 440, damping: 32, mass: 0.72 } as const;
+
+export default function MyFeatureTab() {
+  const { weeks, days, trimester } = usePregnancyDating();  // tuổi thai hiện tại
+  const addXxx = usePregnancyStore((s) => s.addXxx);        // action từ store
+  const xxxList = usePregnancyStore((s) => s.xxxList);       // data từ store
+
+  const [localState, setLocalState] = useState(false);       // state UI cục bộ
+
+  return (
+    <div className="...">
+      {/* Dùng Liquid Glass classes, không hardcode màu */}
+    </div>
+  );
+}
+```
+
+**`usePregnancyDating()` trả về `PregnancyDatingResult`:**
+
+| Field | Kiểu | Mô tả |
+| :--- | :--- | :--- |
+| `weeks` | `number` | Tuần tuổi thai (0–42) |
+| `days` | `number` | Ngày lẻ trong tuần (0–6) |
+| `trimester` | `1\|2\|3` | Tam cá nguyệt |
+| `trimesterLabel` | `string` | "Tam cá nguyệt 1/2/3" |
+| `eddDate` | `string` | Ngày dự sinh ISO (`YYYY-MM-DD`) |
+| `lmpDate` | `string` | Ngày KCC ISO |
+| `remainingDays` | `number` | Số ngày còn lại đến dự sinh |
+| `progressPercent` | `number` | Tiến trình thai kỳ (0–100) |
+
 ## 1. Frontend (React + TypeScript)
 
 - **Đặt tên:**
@@ -12,6 +54,12 @@
 - **State & Logic:**
   - Logic tính toán sản khoa phải đặt trong `src/utils/` (pure functions) để dễ viết unit test, không nhét công thức phức tạp trực tiếp vào JSX.
   - State dùng chung toàn app đặt trong `src/store/usePregnancyStore.ts`; state cục bộ của UI (đóng/mở modal, input tạm) dùng `useState`.
+- **Animation:**
+  - Dùng `motion` từ `'motion/react'` (không phải `'framer-motion'`).
+  - Spring chuẩn toàn app: `{ type: 'spring', stiffness: 440, damping: 32, mass: 0.72 }` — copy từ component có sẵn, không tự đặt số khác.
+  - Dùng `AnimatePresence` để animate mount/unmount.
+- **Icons:** `lucide-react` — tìm icon tại https://lucide.dev/icons.
+- **Ngày tháng:** Dùng `getTodayISO()` từ `'../utils/formatDate'` để lấy ngày hôm nay dạng `YYYY-MM-DD`; dùng `formatFullDate()` để hiển thị.
 
 ## 2. Backend (FastAPI + PostgreSQL)
 

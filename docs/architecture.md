@@ -18,6 +18,49 @@ Hệ thống theo mô hình **Local-first PWA + FastAPI Backend + PostgreSQL**:
 
 - **State Management (`src/store/usePregnancyStore.ts`):**
   - Dùng Zustand làm nguồn chân lý phía client, persist xuống IndexedDB thông qua `idb-keyval` để hoạt động mượt mà offline (PWA).
+  - `CURRENT_SCHEMA_VERSION = 2` — tăng version và viết hàm `migrate` khi thay đổi schema store.
+
+  **Các interface dữ liệu chính:**
+
+  | Interface | Mô tả | Nơi lưu trữ |
+  | :--- | :--- | :--- |
+  | `PregnancyProfile` | Thông tin mẹ bầu (tên, ngày KCC, phương pháp tính tuổi thai, cân nặng, bác sĩ...) | `profile` |
+  | `CheckupResult` | Kết quả lần khám (GA, sinh trắc BPD/HC/AC/FL/EFW, huyết áp, Doppler, nước tiểu, lời khuyên bác sĩ) | `checkupResults[]` |
+  | `Appointment` | Lịch hẹn khám sắp tới (ngày, giờ, nơi, checklist) | `appointments[]` |
+  | `JournalEntry` | Nhật ký thai kỳ (ngày, tuần, tâm trạng `MoodEmoji`, tiêu đề, nội dung, ảnh) | `journalEntries[]` |
+  | `SymptomLog` | Log triệu chứng (ngày, tuần, tên triệu chứng, mức độ `'Nhẹ'\|'Vừa'\|'Nặng'`) | `symptomLogs[]` |
+  | `KickSession` | Phiên đếm cử động thai (ngày, giờ bắt đầu, thời gian, số đếm) | `kickSessions[]` |
+  | `ContractionRecord` | Bản ghi cơn gò (ms bắt đầu/kết thúc, duration, interval) | `contractions[]` |
+  | `HomeBpLog` | Huyết áp đo tại nhà (ngày, giờ, systolic/diastolic) | `homeBpLogs[]` |
+  | `VitaminReminder` | Nhắc uống vitamin/thuốc (tên, liều, giờ, ngày đã uống) | `vitamins[]` |
+  | `DoctorQuestion` | Câu hỏi cho bác sĩ (nội dung, trạng thái trả lời) | `doctorQuestions[]` |
+  | `PrivacyConsent` | Đồng ý dữ liệu sức khỏe & cải thiện AI | `consent` |
+
+  **Store actions thường dùng:**
+
+  ```ts
+  // Navigation
+  setActiveTab(tab: AppTab)
+  openToolDirect(tool: ToolsOpenSubView)       // chuyển sang tab tools + mở subview
+  openCheckupDirect(view: CheckupSubViewType, checkupId?) // chuyển sang tab appointments + subview
+
+  // Dữ liệu
+  addCheckupResult(result: Omit<CheckupResult, 'id'>): string  // trả về id mới
+  deleteCheckupResult(id: string)
+  addJournalEntry(entry: Omit<JournalEntry, 'id'>)
+  addSymptomLog(log: Omit<SymptomLog, 'id'>)
+  addAppointment(appt: Omit<Appointment, 'id'>)
+  addKickSession(session: Omit<KickSession, 'id'>)
+  addHomeBpLog(log: Omit<HomeBpLog, 'id'>)
+  updateProfile(partial: Partial<PregnancyProfile>)
+  ```
+
+  **Convention ID:** `'cr-${Date.now()}'`, `'ap-${Date.now()}'`, `'je-${Date.now()}'` — store tự tạo, không cần truyền vào khi gọi `add*`.
+
+  **Navigation subview:**
+  - Tab `'appointments'` dùng `checkupSubView: CheckupSubViewType` (`'overview'|'add'|'detail'|'growth_chart'|'scan_ai'|'schedule_modal'`).
+  - Tab `'tools'` dùng `activeSubModal: ToolsOpenSubView` (`null|'kick_counter'|'contraction_timer'|'weight'|'dating'|...`).
+  - `isFullScreenDetailOpen: boolean` kiểm soát hiển thị full-screen panel phủ tab bar.
 - **Domain Logic (`src/utils/`):**
   - `obstetricEngine.ts`: Tính toán tuổi thai (GA), ngày dự sinh (EDD), tam cá nguyệt và các mốc sản khoa.
   - `fetalGrowth.ts`: Đối chiếu chỉ số sinh trắc thai nhi (BPD, HC, AC, FL, EFW) theo chuẩn tham chiếu Intergrowth-21st.

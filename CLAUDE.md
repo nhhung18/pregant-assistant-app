@@ -35,9 +35,18 @@ AGENTS.md             # Nguyên tắc làm việc chi tiết cho agent
 5. **Phạm vi gọn gàng** — chỉ sửa phần liên quan đến task, không tự ý refactor hàng loạt.
 6. **Xác minh trước khi done** — chạy `npm run lint` (`tsc --noEmit`) và `npm run build` sau mọi thay đổi frontend.
 
+## Quy trình nhanh khi thêm feature
+
+1. **Store** — thêm field vào interface + action trong `usePregnancyStore.ts`, cập nhật `partialize`.
+2. **Logic** — pure function trong `src/utils/`, thêm unit test nếu cần.
+3. **UI** — dùng Liquid Glass classes (xem `docs/design-system.md`), `IOS_SPRING`, `usePregnancyDating()`.
+4. **Verify** — `npm run lint && npm run build`, kiểm tra Light/Dark mode.
+
+Chi tiết từng bước → `AGENTS.md` mục 3.
+
 ## Tài liệu tham khảo
 
-- Kiến trúc chi tiết: `docs/architecture.md`
+- Kiến trúc + store data model + navigation pattern: `docs/architecture.md`
 - Design system & Liquid Glass classes: `docs/design-system.md`
-- Coding conventions & checklist: `docs/conventions.md`
-- Nguyên tắc agent đầy đủ: `AGENTS.md`
+- Boilerplate component + animation + checklist: `docs/conventions.md`
+- Nguyên tắc agent đầy đủ + feature checklist: `AGENTS.md`
