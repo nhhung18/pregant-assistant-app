@@ -9,14 +9,33 @@ import {
   PhoneCall,
   Check,
   BarChart3,
+  Headphones,
+  Music,
+  Radio,
+  Play,
+  Pause,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { usePregnancyStore } from '../store/usePregnancyStore';
+import {
+  PODCAST_AND_MUSIC_TRACKS,
+  AudioLibraryTrack,
+} from '../data/pregnancyData';
 import { formatDayMonth, getTodayISO } from '../utils/formatDate';
 
 // TODO: cần bác sĩ duyệt ngưỡng mục tiêu 10 cử động trong 2 giờ
 const TARGET_KICKS = 10; // TODO: cần bác sĩ duyệt
 const TOTAL_SECONDS_ALLOWED = 2 * 3600; // 2 giờ (7200 giây) // TODO: cần bác sĩ duyệt
+
+const IOS_SPRING = {
+  type: 'spring' as const,
+  stiffness: 440,
+  damping: 32,
+  mass: 0.72,
+};
 
 interface KickCounterProps {
   onClose?: () => void;
@@ -27,6 +46,9 @@ export const KickCounter: React.FC<KickCounterProps> = () => {
   const kickSessions = usePregnancyStore((s) => s.kickSessions);
   const addKickSession = usePregnancyStore((s) => s.addKickSession);
   const setIsSosOpen = usePregnancyStore((s) => s.setIsSosOpen);
+  const activeAudio = usePregnancyStore((s) => s.activeAudio);
+  const playAudioTrack = usePregnancyStore((s) => s.playAudioTrack);
+  const togglePlayPauseAudio = usePregnancyStore((s) => s.togglePlayPauseAudio);
 
   const [kicks, setKicks] = useState(0);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -35,6 +57,21 @@ export const KickCounter: React.FC<KickCounterProps> = () => {
   const [note, setNote] = useState('');
   const [startTimeStr, setStartTimeStr] = useState('');
   const [savedNotice, setSavedNotice] = useState(false);
+  const [isAudioPickerOpen, setIsAudioPickerOpen] = useState(false);
+  const [audioCategory, setAudioCategory] = useState<'podcast' | 'music'>('podcast');
+
+  const handleSelectAudio = (track: AudioLibraryTrack) => {
+    if (activeAudio?.id === track.id) {
+      togglePlayPauseAudio();
+      return;
+    }
+    playAudioTrack({
+      id: track.id,
+      title: track.title,
+      subtitle: track.subtitle,
+      audioType: track.audioType,
+    });
+  };
 
   const secondsRemaining = Math.max(0, TOTAL_SECONDS_ALLOWED - elapsedSeconds);
   const elapsedMinutes = Math.max(1, Math.round(elapsedSeconds / 60));
@@ -357,6 +394,161 @@ export const KickCounter: React.FC<KickCounterProps> = () => {
           </button>
         </div>
       </div>
+
+      {/* CHẾ ĐỘ CHỌN PODCAST & NHẠC TRONG LÚC CHỜ ĐẾM — độ trong suốt đồng bộ với Bottom Navigation */}
+      <motion.div
+        layout
+        transition={IOS_SPRING}
+        className="rounded-3xl liquid-glass-nav p-4 space-y-3"
+      >
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <motion.div
+              animate={activeAudio?.isPlaying ? { scale: [1, 1.08, 1] } : { scale: 1 }}
+              transition={
+                activeAudio?.isPlaying
+                  ? { repeat: Infinity, duration: 1.8, ease: 'easeInOut' }
+                  : { duration: 0.2 }
+              }
+              className="w-10 h-10 rounded-2xl liquid-glass-subcard text-[#D96B84] dark:text-[#FFB8C9] flex items-center justify-center shrink-0"
+            >
+              <Headphones className="w-5 h-5" />
+            </motion.div>
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-[#4A3540] dark:text-[#FDF2F5] truncate">
+                {activeAudio ? activeAudio.title : 'Nghe Podcast & Nhạc trong lúc chờ đếm'}
+              </p>
+              <p className="text-[11px] text-[#7A6170] dark:text-[#C5AAB8] truncate">
+                {activeAudio
+                  ? activeAudio.isPlaying
+                    ? 'Đang phát thư giãn — đồng hồ đếm vẫn chạy bình thường'
+                    : 'Đang tạm dừng'
+                  : 'Chọn podcast hoặc nhạc êm dịu để mẹ thư giãn suốt phiên đếm'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setIsAudioPickerOpen((prev) => !prev)}
+              className="min-h-[40px] px-3.5 rounded-full liquid-glass-btn text-xs font-bold text-[#D96B84] dark:text-[#FFB8C9] flex items-center gap-1 cursor-pointer"
+            >
+              <span>{isAudioPickerOpen ? 'Thu gọn' : 'Chọn bài'}</span>
+              {isAudioPickerOpen ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </motion.button>
+          </div>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {isAudioPickerOpen && (
+            <motion.div
+              key="kick-audio-picker"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={IOS_SPRING}
+              className="overflow-hidden"
+            >
+              <div className="pt-2 border-t border-white/50 dark:border-white/10 space-y-2.5">
+                <div className="flex items-center gap-1.5 p-1 rounded-2xl liquid-glass-subcard">
+                  <button
+                    type="button"
+                    onClick={() => setAudioCategory('podcast')}
+                    className={`relative flex-1 min-h-[38px] px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                      audioCategory === 'podcast'
+                        ? 'text-[#C95B75] dark:text-[#FFB8C9]'
+                        : 'text-[#7A6170] dark:text-[#C5AAB8]'
+                    }`}
+                  >
+                    {audioCategory === 'podcast' && (
+                      <motion.span
+                        layoutId="kick-audio-category-pill"
+                        transition={IOS_SPRING}
+                        className="absolute inset-0 rounded-xl liquid-glass-active-pill"
+                      />
+                    )}
+                    <Radio className="relative z-10 w-3.5 h-3.5" />
+                    <span className="relative z-10">Podcast</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAudioCategory('music')}
+                    className={`relative flex-1 min-h-[38px] px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                      audioCategory === 'music'
+                        ? 'text-[#C95B75] dark:text-[#FFB8C9]'
+                        : 'text-[#7A6170] dark:text-[#C5AAB8]'
+                    }`}
+                  >
+                    {audioCategory === 'music' && (
+                      <motion.span
+                        layoutId="kick-audio-category-pill"
+                        transition={IOS_SPRING}
+                        className="absolute inset-0 rounded-xl liquid-glass-active-pill"
+                      />
+                    )}
+                    <Music className="relative z-10 w-3.5 h-3.5" />
+                    <span className="relative z-10">Nhạc thư giãn</span>
+                  </button>
+                </div>
+
+                <div className="space-y-2">
+                  {PODCAST_AND_MUSIC_TRACKS.filter((t) => t.category === audioCategory).map(
+                    (track, idx) => {
+                      const isCurrent = activeAudio?.id === track.id;
+                      const isPlaying = isCurrent && activeAudio?.isPlaying;
+                      return (
+                        <motion.button
+                          key={track.id}
+                          type="button"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ ...IOS_SPRING, delay: idx * 0.03 }}
+                          whileTap={{ scale: 0.98 }}
+                          onClick={() => handleSelectAudio(track)}
+                          className={`w-full min-h-[48px] px-3 py-2.5 rounded-2xl liquid-glass-btn flex items-center justify-between gap-3 text-left cursor-pointer transition-shadow ${
+                            isCurrent ? 'ring-2 ring-[#F8A4B8]' : ''
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="text-lg shrink-0">{track.emoji}</span>
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-[#4A3540] dark:text-[#FDF2F5] truncate">
+                                {track.title}
+                              </p>
+                              <p className="text-[11px] text-[#7A6170] dark:text-[#C5AAB8] truncate">
+                                {track.durationLabel} · {track.subtitle}
+                              </p>
+                            </div>
+                          </div>
+                          <span
+                            className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                              isPlaying
+                                ? 'liquid-glass-btn-primary text-white'
+                                : 'bg-[#FCEEF2] dark:bg-[#35232D] text-[#D96B84] dark:text-[#FFB8C9]'
+                            }`}
+                          >
+                            {isPlaying ? (
+                              <Pause className="w-3.5 h-3.5" />
+                            ) : (
+                              <Play className="w-3.5 h-3.5 ml-0.5" />
+                            )}
+                          </span>
+                        </motion.button>
+                      );
+                    }
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
 
       {/* LỊCH SỬ CÁC LẦN ĐẾM GẦN ĐÂY */}
       {kickSessions.length > 0 && (

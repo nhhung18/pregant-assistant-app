@@ -196,7 +196,7 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({
     <div className="fixed inset-0 z-20 flex flex-col liquid-glass-canvas">
       {/* Full-screen Header */}
       <div className="liquid-glass-bar border-b shrink-0">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -230,7 +230,7 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({
 
       {/* Scrollable content */}
       <div className="flex-1 overflow-y-auto">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 space-y-4">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 space-y-4">
 
       {/* Filter Bar */}
       <div className="flex items-center gap-1.5 p-1.5 rounded-2xl liquid-glass-subcard overflow-x-auto">
