@@ -20,6 +20,7 @@ import {
   GlassWater,
   HeartPulse,
   Trash2,
+  Headphones,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { usePregnancyStore } from '../store/usePregnancyStore';
@@ -36,10 +37,12 @@ import {
   DEFAULT_HOSPITAL_BAG,
   BABY_NAME_SUGGESTIONS,
   PRENATAL_EXERCISES,
+  PODCAST_AND_MUSIC_TRACKS,
 } from '../data/pregnancyData';
 import { formatFullDate, getTodayISO } from '../utils/formatDate';
 import { KickCounter } from './KickCounter';
 import { ContractionTimer } from './ContractionTimer';
+import { PodcastMusicTool } from './PodcastMusicTool';
 
 type ToolKey =
   | 'kick_counter'
@@ -54,6 +57,7 @@ type ToolKey =
   | 'hospital_bag'
   | 'doctor_questions'
   | 'exercises'
+  | 'podcast_music'
   | 'baby_names';
 
 const IOS_FILTER_SPRING = {
@@ -81,6 +85,7 @@ export const ToolsTab: React.FC = () => {
     checkedBagItemIds,
     favoriteBabyNames,
     kickSessions,
+    activeAudio,
   } = usePregnancyStore();
 
   const currentDating = usePregnancyDating();
@@ -104,6 +109,7 @@ export const ToolsTab: React.FC = () => {
           'hospital_bag',
           'doctor_questions',
           'exercises',
+          'podcast_music',
           'baby_names',
         ].includes(val)
     );
@@ -365,6 +371,15 @@ export const ToolsTab: React.FC = () => {
           icon: Flame,
         },
         {
+          id: 'podcast_music',
+          name: 'Podcast & Nhạc thư giãn',
+          desc: 'Nghe podcast trò chuyện và nhạc thai giáo dịu nhẹ cho mẹ và bé',
+          status: activeAudio?.isPlaying
+            ? 'Đang phát'
+            : `${PODCAST_AND_MUSIC_TRACKS.length} nội dung`,
+          icon: Headphones,
+        },
+        {
           id: 'baby_names',
           name: 'Đặt tên cho bé',
           desc: 'Gợi ý tên hay kèm ý nghĩa đẹp cho bé trai và bé gái',
@@ -537,6 +552,9 @@ export const ToolsTab: React.FC = () => {
 
                 {/* 2. CONTRACTION TIMER */}
                 {selectedTool === 'contraction_timer' && <ContractionTimer />}
+
+                {/* PODCAST & MUSIC */}
+                {selectedTool === 'podcast_music' && <PodcastMusicTool />}
 
                 {/* 3. WEIGHT GAIN */}
                 {selectedTool === 'weight' && (

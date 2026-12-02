@@ -877,3 +877,79 @@ export const PRENATAL_EXERCISES: PrenatalExercise[] = [
     emoji: '🐱',
   },
 ];
+
+export interface AudioLibraryTrack {
+  id: string;
+  category: 'podcast' | 'music';
+  title: string;
+  subtitle: string;
+  durationLabel: string;
+  audioType: AudioTrackType;
+  emoji: string;
+}
+
+export const PODCAST_AND_MUSIC_TRACKS: AudioLibraryTrack[] = [
+  {
+    id: 'pod-1',
+    category: 'podcast',
+    title: 'Podcast: Trò chuyện cùng bé mỗi tối',
+    subtitle: 'Gợi ý cách thủ thỉ giúp mẹ thư giãn và gắn kết cảm xúc cùng bé yêu.',
+    durationLabel: '12 phút',
+    audioType: 'podcast_talk',
+    emoji: '🎙️',
+  },
+  {
+    id: 'pod-2',
+    category: 'podcast',
+    title: 'Podcast: Hiểu nhịp thai máy của bé',
+    subtitle: 'Chia sẻ nhẹ nhàng về thời điểm bé thức, bé ngủ và cách theo dõi bình tĩnh.',
+    durationLabel: '10 phút',
+    audioType: 'podcast_talk',
+    emoji: '🎧',
+  },
+  {
+    id: 'pod-3',
+    category: 'podcast',
+    title: 'Podcast: Thư giãn hít thở giảm lo âu',
+    subtitle: 'Hướng dẫn thả lỏng vai gáy, hít thở sâu trong tam cá nguyệt 2 & 3.',
+    durationLabel: '8 phút',
+    audioType: 'podcast_talk',
+    emoji: '🌸',
+  },
+  {
+    id: 'mus-1',
+    category: 'music',
+    title: 'Piano Ru Ngủ Êm Dịu',
+    subtitle: 'Giai điệu piano chậm rãi giúp mẹ thả lỏng và bé cảm nhận nhịp bình yên.',
+    durationLabel: 'Liên tục',
+    audioType: 'piano_lullaby',
+    emoji: '🎹',
+  },
+  {
+    id: 'mus-2',
+    category: 'music',
+    title: 'Hộp Nhạc Thai Giáo Nhẹ Nhàng',
+    subtitle: 'Âm thanh hộp nhạc trong trẻo, tần số dịu nhẹ phù hợp nghe khi nghỉ ngơi.',
+    durationLabel: 'Liên tục',
+    audioType: 'music_box',
+    emoji: '🎼',
+  },
+  {
+    id: 'mus-3',
+    category: 'music',
+    title: 'Tiếng Mưa Rơi & Thiên Nhiên',
+    subtitle: 'Âm thanh mưa nhẹ giúp xoa dịu căng thẳng và dễ chìm vào giấc ngủ.',
+    durationLabel: 'Liên tục',
+    audioType: 'rain_nature',
+    emoji: '🌧️',
+  },
+  {
+    id: 'mus-4',
+    category: 'music',
+    title: 'Âm Thanh Ấm Áp Trong Tử Cung',
+    subtitle: 'Tiếng ồn trắng tần số trầm ấm tạo cảm giác an toàn cho cả mẹ và bé.',
+    durationLabel: 'Liên tục',
+    audioType: 'womb_white_noise',
+    emoji: '🤍',
+  },
+];
