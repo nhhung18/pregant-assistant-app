@@ -1,4 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { getArticlePath } from '../routes';
 import {
   Search,
   Play,
@@ -192,11 +194,11 @@ interface DiscoverTabProps {
 export const DiscoverTab: React.FC<DiscoverTabProps> = ({
   isBottomNavVisible = true,
 }) => {
+  const navigate = useNavigate();
   const {
     activeAudio,
     playAudioTrack,
     togglePlayPauseAudio,
-    openArticlePage,
     savedArticleIds,
     toggleSaveArticle,
     articleComments,
@@ -543,7 +545,7 @@ export const DiscoverTab: React.FC<DiscoverTabProps> = ({
               {selectedArticleFilter === 'Tất cả' && !searchQuery.trim() && featuredItem && (
                 <div
                   onClick={() => {
-                    openArticlePage(featuredItem.id, 'discover');
+                    navigate(getArticlePath(featuredItem.id));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   role="button"
@@ -551,7 +553,7 @@ export const DiscoverTab: React.FC<DiscoverTabProps> = ({
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      openArticlePage(featuredItem.id, 'discover');
+                      navigate(getArticlePath(featuredItem.id));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
                   }}
@@ -649,7 +651,7 @@ export const DiscoverTab: React.FC<DiscoverTabProps> = ({
                       <div
                         key={item.id}
                         onClick={() => {
-                          openArticlePage(item.id, 'discover');
+                          navigate(getArticlePath(item.id));
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
                         role="button"
@@ -657,7 +659,7 @@ export const DiscoverTab: React.FC<DiscoverTabProps> = ({
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
-                            openArticlePage(item.id, 'discover');
+                            navigate(getArticlePath(item.id));
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }
                         }}

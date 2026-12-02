@@ -1,4 +1,6 @@
 import React, { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { getToolPath, TAB_PATHS } from '../routes';
 import {
   Bell,
   ArrowLeft,
@@ -48,13 +50,13 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({
   onMarkAllRead,
   onBack,
 }) => {
+  const navigate = useNavigate();
   const {
     appointments,
     vitamins,
     kickSessions,
     waterCupsToday,
     checkupResults,
-    openToolDirect,
     openCheckupDirect,
   } = usePregnancyStore();
 
@@ -88,7 +90,10 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({
           category: 'checkup',
           type: 'checkup',
           actionLabel: 'Xem lịch khám',
-          onPing: () => openCheckupDirect('overview'),
+          onPing: () => {
+            openCheckupDirect('overview');
+            navigate(TAB_PATHS.appointments);
+          },
         });
       }
     });
@@ -104,7 +109,7 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({
           category: 'tracking',
           type: 'vitamin',
           actionLabel: 'Mở đơn thuốc',
-          onPing: () => openToolDirect('vitamins'),
+          onPing: () => navigate(getToolPath('vitamins')),
         });
       }
     });
@@ -121,7 +126,7 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({
           category: 'tracking',
           type: 'kick',
           actionLabel: 'Đếm thai máy ngay',
-          onPing: () => openToolDirect('kick_counter'),
+          onPing: () => navigate(getToolPath('kick_counter')),
         });
       }
     }
@@ -137,7 +142,7 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({
         category: 'tracking',
         type: 'water',
         actionLabel: 'Ghi cốc nước',
-        onPing: () => openToolDirect('water'),
+        onPing: () => navigate(getToolPath('water')),
       });
     }
 
@@ -151,7 +156,10 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({
         category: 'checkup',
         type: 'checkup',
         actionLabel: 'Thêm lần khám',
-        onPing: () => openCheckupDirect('add'),
+        onPing: () => {
+          openCheckupDirect('add');
+          navigate(TAB_PATHS.appointments);
+        },
       });
     }
 
@@ -164,7 +172,7 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({
       category: 'tracking',
       type: 'weight',
       actionLabel: 'Kiểm tra tăng cân',
-      onPing: () => openToolDirect('weight'),
+      onPing: () => navigate(getToolPath('weight')),
     });
 
     return list;
@@ -178,7 +186,7 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({
     todayISO,
     weekInfo,
     openCheckupDirect,
-    openToolDirect,
+    navigate,
   ]);
 
   const filteredNotifications = useMemo(() => {

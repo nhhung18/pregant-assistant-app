@@ -1,4 +1,6 @@
 import React, { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { getArticlePath, getToolPath, TAB_PATHS } from '../routes';
 import {
   AlertTriangle,
   ChevronRight,
@@ -43,11 +45,9 @@ const HOME_ARTICLE_CATEGORIES: {
 ];
 
 export function HomeTab({ onOpenSos }: HomeTabProps) {
+  const navigate = useNavigate();
   const {
     profile,
-    openToolDirect,
-    openArticlePage,
-    setActiveTab,
     savedArticleIds,
     toggleSaveArticle,
     articleComments,
@@ -84,7 +84,7 @@ export function HomeTab({ onOpenSos }: HomeTabProps) {
           </div>
           <button
             type="button"
-            onClick={() => openToolDirect('dating')}
+            onClick={() => navigate(getToolPath('dating'))}
             className="liquid-glass-btn min-h-[38px] px-3 py-1.5 rounded-2xl text-xs font-bold text-[#D96B84] shrink-0 cursor-pointer"
           >
             Tính dự sinh
@@ -178,7 +178,7 @@ export function HomeTab({ onOpenSos }: HomeTabProps) {
           </div>
           <button
             type="button"
-            onClick={() => setActiveTab('discover')}
+            onClick={() => navigate(TAB_PATHS.discover)}
             className="min-h-[40px] px-3.5 rounded-2xl liquid-glass-btn text-xs font-bold text-[#D96B84] flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <span>Tất cả bài báo</span>
@@ -220,7 +220,7 @@ export function HomeTab({ onOpenSos }: HomeTabProps) {
                       <div
                         key={article.id}
                         onClick={() => {
-                          openArticlePage(article.id, 'home');
+                          navigate(getArticlePath(article.id));
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
                         role="button"
@@ -228,7 +228,7 @@ export function HomeTab({ onOpenSos }: HomeTabProps) {
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
-                            openArticlePage(article.id, 'home');
+                            navigate(getArticlePath(article.id));
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }
                         }}

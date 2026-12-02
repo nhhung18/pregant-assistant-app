@@ -1,4 +1,6 @@
 import React, { useState, useMemo } from 'react';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { getArticlePath, TAB_PATHS } from '../routes';
 import {
   ArrowLeft,
   Bookmark,
@@ -122,10 +124,10 @@ const READER_THEME_OPTIONS: {
 ];
 
 export const ArticlePage: React.FC = () => {
+  const { articleId } = useParams<{ articleId: string }>();
+  const navigate = useNavigate();
+
   const {
-    selectedArticleId,
-    closeArticlePage,
-    openArticlePage,
     savedArticleIds,
     toggleSaveArticle,
     readerFontSize,
@@ -147,8 +149,8 @@ export const ArticlePage: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const article = useMemo(() => {
-    return DISCOVER_CONTENT.find((item) => item.id === selectedArticleId) || null;
-  }, [selectedArticleId]);
+    return DISCOVER_CONTENT.find((item) => item.id === articleId) || null;
+  }, [articleId]);
 
   const relatedArticles = useMemo(() => {
     if (!article) return [];
@@ -157,7 +159,15 @@ export const ArticlePage: React.FC = () => {
     ).slice(0, 2);
   }, [article]);
 
-  if (!article) return null;
+  if (!article) return <Navigate to={TAB_PATHS.discover} replace />;
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate(TAB_PATHS.discover);
+    }
+  };
 
   const isSaved = savedArticleIds.includes(article.id);
   const isCompleted = completedCourseIds.includes(article.id);
@@ -238,7 +248,7 @@ export const ArticlePage: React.FC = () => {
       {/* Single Floating Back Arrow Icon Button (No top header bar) */}
       <button
         type="button"
-        onClick={closeArticlePage}
+        onClick={handleBack}
         aria-label="Quay lại"
         className="fixed top-4 left-4 z-50 w-10 h-10 rounded-full bg-black/45 hover:bg-black/60 backdrop-blur-md text-white flex items-center justify-center shadow-md cursor-pointer transition-transform active:scale-95"
       >
@@ -486,7 +496,7 @@ export const ArticlePage: React.FC = () => {
                   key={rel.id}
                   type="button"
                   onClick={() => {
-                    openArticlePage(rel.id);
+                    navigate(getArticlePath(rel.id));
                   }}
                   className={`rounded-2xl border ${activeTheme.borderClass} ${activeTheme.surfaceBg} text-left overflow-hidden hover:opacity-95 transition-opacity cursor-pointer flex flex-col`}
                 >
