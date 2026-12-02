@@ -49,4 +49,5 @@ Chi tiết từng bước → `AGENTS.md` mục 3.
 - Kiến trúc + store data model + navigation pattern: `docs/architecture.md`
 - Design system & Liquid Glass classes: `docs/design-system.md`
 - Boilerplate component + animation + checklist: `docs/conventions.md`
+- FastAPI backend setup, schemas, migration: `docs/backend.md`
 - Nguyên tắc agent đầy đủ + feature checklist: `AGENTS.md`

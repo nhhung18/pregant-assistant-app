@@ -60,3 +60,4 @@ npm run build   # phải pass không lỗi
 - Kiến trúc hệ thống, store data model & navigation pattern: `docs/architecture.md`
 - Design system, Liquid Glass classes & tone of voice: `docs/design-system.md`
 - Boilerplate component, animation pattern & checklist: `docs/conventions.md`
+- **FastAPI backend setup, schemas, migration, lệnh chạy: `docs/backend.md`**
