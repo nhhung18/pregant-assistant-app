@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { getArticlePath, TAB_PATHS } from '../routes';
 import {
@@ -226,9 +227,9 @@ export const ArticlePage: React.FC = () => {
     showToast('Đã đăng ý kiến của mẹ dưới bài báo!');
   };
 
-  return (
+  return createPortal(
     <div
-      className={`fixed inset-0 z-40 overflow-y-auto transition-colors duration-300 ${activeTheme.pageBg} ${activeTheme.textPrimary}`}
+      className={`fixed inset-0 z-50 flex flex-col overflow-hidden transition-colors duration-300 ${activeTheme.pageBg} ${activeTheme.textPrimary}`}
     >
       {/* Toast Notification */}
       <AnimatePresence>
@@ -237,7 +238,7 @@ export const ArticlePage: React.FC = () => {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-[#4A3540] text-white text-xs font-bold shadow-lg flex items-center gap-2"
+            className="fixed top-16 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-[#4A3540] text-white text-xs font-bold shadow-lg flex items-center gap-2"
           >
             <Check className="w-4 h-4 text-[#F8A4B8] shrink-0" />
             <span>{toastMessage}</span>
@@ -245,18 +246,18 @@ export const ArticlePage: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Single Floating Back Arrow Icon Button (No top header bar) */}
-      <button
-        type="button"
-        onClick={handleBack}
-        aria-label="Quay lại"
-        className="fixed top-4 left-4 z-50 w-10 h-10 rounded-full bg-black/45 hover:bg-black/60 backdrop-blur-md text-white flex items-center justify-center shadow-md cursor-pointer transition-transform active:scale-95"
-      >
-        <ArrowLeft className="w-5 h-5" />
-      </button>
-
-      {/* Edge-to-Edge Full-Bleed Article Cover Image */}
-      <div className="relative w-full h-64 sm:h-80 md:h-96 overflow-hidden">
+      {/* Dedicated Scrollable Content Area */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+        {/* Article Cover Image aligned to max-w-3xl mobile/tablet frame */}
+        <div className="max-w-3xl mx-auto relative w-full h-64 sm:h-80 overflow-hidden">
+          <button
+            type="button"
+            onClick={handleBack}
+            aria-label="Quay lại"
+            className="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-black/45 hover:bg-black/60 backdrop-blur-md text-white flex items-center justify-center shadow-md cursor-pointer transition-transform active:scale-95"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
         <img
           src={article.imageUrl}
           alt={article.title}
@@ -647,6 +648,8 @@ export const ArticlePage: React.FC = () => {
           )}
         </section>
       </article>
-    </div>
+      </div>
+    </div>,
+    document.body
   );
 };
