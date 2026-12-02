@@ -43,7 +43,7 @@ export function PdfExportModal({ isOpen, onClose }: PdfExportModalProps) {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'Hồ sơ thai kỳ - An Tâm',
+          title: 'Hồ sơ thai kỳ - MD Care',
           text: summaryText,
         });
       } catch {
@@ -150,7 +150,7 @@ export function PdfExportModal({ isOpen, onClose }: PdfExportModalProps) {
           <div className="border-b-2 border-[#E8899E] pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <h1 className="text-xl font-extrabold text-[#4A3540]">Hồ sơ thai kỳ</h1>
-              <p className="text-xs text-[#7A6170]">An Tâm — Trợ lý thai kỳ</p>
+              <p className="text-xs text-[#7A6170]">MD Care — Trợ lý thai kỳ</p>
             </div>
             <div className="text-xs text-[#4A3540] font-medium">
               Ngày xuất: <span className="font-bold">{formatFullDate(getTodayISO())}</span>

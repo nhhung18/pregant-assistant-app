@@ -93,11 +93,11 @@ export const OnboardingModal: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <img
               src="/assets/aistudio/An_T_m_Logo_3cc1b460.png"
-              alt="Logo An Tâm"
+              alt="Logo MD Care"
               className="w-9 h-9 rounded-xl object-cover border border-[#E8899E]/40"
             />
             <div>
-              <p className="text-xs font-bold text-[#D96B84]">An Tâm — Trợ lý thai kỳ</p>
+              <p className="text-xs font-bold text-[#D96B84]">MD Care — Trợ lý thai kỳ</p>
               <p className="text-[11px] font-semibold text-[#7A6170]">Bước {step}/3</p>
             </div>
           </div>
@@ -128,7 +128,7 @@ export const OnboardingModal: React.FC = () => {
         {step === 1 && (
           <div className="space-y-4">
             <div>
-              <h1 className="text-lg font-extrabold text-[#4A3540]">Chào đón mẹ đến với An Tâm</h1>
+              <h1 className="text-lg font-extrabold text-[#4A3540]">Chào đón mẹ đến với MD Care</h1>
               <p className="text-xs text-[#7A6170] mt-0.5">
                 Mẹ cho ứng dụng biết một vài thông tin cơ bản để đồng hành sát nhất nhé.
               </p>
@@ -382,7 +382,7 @@ export const OnboardingModal: React.FC = () => {
 
             {/* Medical Disclaimer Box */}
             <div className="rounded-2xl p-3.5 bg-amber-50/90 border border-amber-300 text-xs font-semibold text-amber-950 leading-relaxed">
-              An Tâm giúp mẹ theo dõi, không chẩn đoán bệnh. Khi lo lắng, mẹ hãy đi khám, kể cả khi app không báo gì.
+              MD Care giúp mẹ theo dõi, không chẩn đoán bệnh. Khi lo lắng, mẹ hãy đi khám, kể cả khi app không báo gì.
             </div>
 
             {/* Checkboxes */}
@@ -396,7 +396,7 @@ export const OnboardingModal: React.FC = () => {
                     className="w-5 h-5 rounded accent-[#D96B84] mt-0.5 shrink-0"
                   />
                   <span className="text-xs font-bold text-[#4A3540] leading-relaxed">
-                    Tôi đồng ý để An Tâm xử lý dữ liệu sức khỏe thai kỳ của tôi nhằm theo dõi và nhắc nhở.
+                    Tôi đồng ý để MD Care xử lý dữ liệu sức khỏe thai kỳ của tôi nhằm theo dõi và nhắc nhở.
                   </span>
                 </label>
                 <div className="pl-8">

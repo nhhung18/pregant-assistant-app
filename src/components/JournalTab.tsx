@@ -9,7 +9,7 @@ import {
   Smile,
   CheckCircle2,
 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { usePregnancyStore, MoodEmoji } from '../store/usePregnancyStore';
 import { usePregnancyDating } from '../hooks/usePregnancyDating';
 import { formatFullDate, getTodayISO } from '../utils/formatDate';
@@ -242,7 +242,7 @@ export function JournalTab() {
           className="liquid-glass-btn-primary min-h-[44px] px-4 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-1.5 shadow-sm"
         >
           <Plus className="w-4 h-4" />
-          <span>+ Viết</span>
+          <span>Nhật ký</span>
         </button>
       </div>
 
@@ -507,9 +507,16 @@ export function JournalTab() {
       )}
 
       {/* Write Journal Modal */}
+      <AnimatePresence>
       {showWriteModal && (
         <div className="fixed inset-0 z-[150] liquid-glass-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
-          <div className="liquid-glass-modal rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 w-full max-w-lg max-h-[92vh] overflow-y-auto space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 48 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 48 }}
+            transition={IOS_SPRING}
+            className="liquid-glass-modal rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 w-full max-w-lg max-h-[92vh] overflow-y-auto space-y-4"
+          >
             <div className="flex items-center justify-between">
               <h2 className="text-base font-extrabold text-[#4A3540]">Viết nhật ký mới</h2>
               <button
@@ -668,9 +675,10 @@ export function JournalTab() {
                 <span>Lưu nhật ký</span>
               </button>
             </form>
-          </div>
+          </motion.div>
         </div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

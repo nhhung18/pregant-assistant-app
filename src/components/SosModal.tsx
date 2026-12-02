@@ -38,7 +38,7 @@ export const SosModal: React.FC = () => {
       if (navigator.share) {
         navigator
           .share({
-            title: 'Cần hỗ trợ khẩn cấp — An Tâm',
+            title: 'Cần hỗ trợ khẩn cấp — MD Care',
             text,
             url: mapsLink,
           })

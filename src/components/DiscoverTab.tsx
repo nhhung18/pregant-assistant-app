@@ -404,7 +404,7 @@ export const DiscoverTab: React.FC<DiscoverTabProps> = ({
     try {
       if (navigator.share) {
         await navigator.share({
-          title: 'Cộng đồng Mẹ bầu An Tâm',
+          title: 'Cộng đồng Mẹ bầu MD Care',
           text: shareText,
           url: window.location.href,
         });

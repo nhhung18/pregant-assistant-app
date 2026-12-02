@@ -185,7 +185,7 @@ export const ArticlePage: React.FC = () => {
   };
 
   const handleShareArticle = async () => {
-    const shareText = `${article.title} — ${article.subtitle} (Ứng dụng An Tâm — Trợ lý thai kỳ)`;
+    const shareText = `${article.title} — ${article.subtitle} (Ứng dụng MD Care — Trợ lý thai kỳ)`;
     try {
       if (navigator.share) {
         await navigator.share({
@@ -287,7 +287,7 @@ export const ArticlePage: React.FC = () => {
             className={`pt-3 border-t ${activeTheme.borderClass} flex items-center justify-between flex-wrap gap-2 text-xs ${activeTheme.textSecondary}`}
           >
             <div>
-              <span className="font-bold">{article.authorName || 'Ban Biên Tập Y Khoa An Tâm'}</span>
+              <span className="font-bold">{article.authorName || 'Ban Biên Tập Y Khoa MD Care'}</span>
               {article.approvedBy && <span> · {article.approvedBy}</span>}
             </div>
             <span>
@@ -541,7 +541,7 @@ export const ArticlePage: React.FC = () => {
                     ? 'Mẹ bầu ẩn danh'
                     : profile.momName
                     ? `Mẹ ${profile.momName}`
-                    : 'Mẹ bầu An Tâm'}
+                    : 'Mẹ bầu MD Care'}
                 </strong>
               </span>
 
