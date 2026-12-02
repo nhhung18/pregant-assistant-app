@@ -190,7 +190,12 @@ export default function App() {
   }, []);
 
   const isNotificationsFullScreen = activeTab === 'notifications';
-  const effectiveBottomNavVisible = isBottomNavVisible && !isFullScreenDetailOpen && !isNotificationsFullScreen;
+  const isArticleFullScreen = location.pathname.startsWith('/articles');
+  const effectiveBottomNavVisible =
+    isBottomNavVisible &&
+    !isFullScreenDetailOpen &&
+    !isNotificationsFullScreen &&
+    !isArticleFullScreen;
 
   const handleTabChange = (nextTab: AppTab) => {
     setIsRightSidebarOpen(false);
@@ -237,7 +242,7 @@ export default function App() {
         <OfflineIndicator />
 
         {/* TOP LIQUID GLASS HEADER */}
-        <header className={`sticky top-0 z-30 liquid-glass-bar border-b transition-all duration-300 ${isNotificationsFullScreen ? 'hidden' : ''}`}>
+        <header className={`sticky top-0 z-30 liquid-glass-bar border-b transition-all duration-300 ${isNotificationsFullScreen || isArticleFullScreen ? 'hidden' : ''}`}>
           <div className="max-w-3xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
             {/* Left: Brand Logo + Fixed Demo Mode Badge if active */}
             <div className="flex items-center gap-2.5">
@@ -514,7 +519,7 @@ export default function App() {
 
         {/* MAIN CONTENT CONTAINER (No footer per User Request 1) */}
         <div className="flex-1 flex flex-col">
-          <main className={`flex-1 w-full mx-auto overflow-x-clip ${isNotificationsFullScreen ? 'max-w-none px-0 pt-0 pb-0' : 'max-w-3xl px-4 sm:px-6 pt-5 pb-0'}`}>
+          <main className={`flex-1 w-full mx-auto overflow-x-clip ${isNotificationsFullScreen || isArticleFullScreen ? 'max-w-none px-0 pt-0 pb-0' : 'max-w-3xl px-4 sm:px-6 pt-5 pb-0'}`}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={location.pathname.startsWith('/tools') ? 'tools-route' : location.pathname}
