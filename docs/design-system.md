@@ -21,14 +21,37 @@
 | `--color-warning` | `#F5C87A` | `#F5C87A` | Cảnh báo nhẹ, cần chú ý |
 | `--color-danger` | `#E88B8B` | `#E88B8B` | Dấu hiệu nguy hiểm / lỗi nghiêm trọng |
 
-## 3. Quy tắc UI khi vibe code
+## 3. Liquid Glass Utility Classes (`src/index.css`)
 
-- **Dùng CSS variables & Tailwind utilities nhất quán:** Ưu tiên dùng token có sẵn hoặc class trong `src/index.css` (`.liquid-glass-canvas`, `.soft-shadow`, v.v.), tránh hardcode màu lạc tông.
+**Bắt buộc dùng các class có sẵn — không tự viết backdrop-filter hay box-shadow tương tự từ đầu.**
+
+| Class | Dùng cho |
+| :--- | :--- |
+| `.liquid-glass-canvas` | Nền trang toàn cục (background gradient cố định) |
+| `.soft-shadow` | Đổ bóng nhẹ dạng hồng cho card/panel |
+| `.liquid-glass-card` | Card chính, panel nổi bật (backdrop-filter blur) |
+| `.liquid-glass-subcard` | Panel lồng bên trong card, inset surface |
+| `.liquid-glass-input` | Ô nhập liệu (input, textarea, select) |
+| `.liquid-glass-bar` | Header, top bar, sidebar chrome |
+| `.liquid-glass-nav` | Bottom navigation bar nổi, audio pill |
+| `.liquid-glass-active-pill` | Pill chỉ tab đang active (kiểu iOS 26) |
+| `.liquid-glass-modal` | Sheet / modal / drawer nổi trên nền |
+| `.liquid-glass-backdrop` | Overlay mờ phía sau modal |
+| `.liquid-glass-rose` | Banner/accent có màu hồng nổi bật |
+| `.liquid-glass-btn` | Nút thứ cấp (secondary), nút ghost |
+| `.liquid-glass-btn-primary` | Nút chính (CTA), màu hồng đậm |
+| `.liquid-skeleton-shimmer` | Skeleton loading placeholder |
+| `.no-scrollbar` | Ẩn thanh cuộn |
+| `.audio-wave-bar` / `.audio-wave-paused` | Thanh sóng equalizer audio |
+
+## 4. Quy tắc UI khi vibe code
+
+- **Dùng CSS variables & Tailwind utilities nhất quán:** Ưu tiên dùng token có sẵn (`--color-*`) và Liquid Glass classes ở trên, tránh hardcode màu hoặc viết lại backdrop-filter từ đầu.
 - **Mobile-first & Touch-friendly:** Các nút bấm chính, tab bar, nút đếm thai máy/cơn gò cần kích thước chạm thoải mái (tối thiểu `44px` chiều cao).
 - **Trạng thái rõ ràng:** Mọi tác vụ bất đồng bộ (gọi API đọc phiếu siêu âm, lưu dữ liệu) phải có trạng thái Loading, Empty state thân thiện và Error message dễ hiểu.
 - **Tương phản Dark Mode:** Mọi component mới đều phải kiểm tra hiển thị ở cả Light và `.dark`.
 
-## 4. Tone & Voice (Ngôn ngữ nội dung)
+## 5. Tone & Voice (Ngôn ngữ nội dung)
 
 - **Tiếng Việt chuẩn, ấm áp, trấn an:** Xưng hô `"Mẹ"` và `"bé"` (hoặc `"Mẹ kiểm tra lại..."`).
 - **Không gây hoang mang:** Khi hiển thị cảnh báo hoặc số liệu bất thường, dùng giọng văn bình tĩnh, khuyên tham khảo bác sĩ sản khoa thay vì kết luận bệnh lý.

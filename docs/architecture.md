@@ -18,10 +18,17 @@ Hệ thống theo mô hình **Local-first PWA + FastAPI Backend + PostgreSQL**:
 
 - **State Management (`src/store/usePregnancyStore.ts`):**
   - Dùng Zustand làm nguồn chân lý phía client, persist xuống IndexedDB thông qua `idb-keyval` để hoạt động mượt mà offline (PWA).
-- **Domain Logic (`src/utils/` & `src/data/`):**
+- **Domain Logic (`src/utils/`):**
   - `obstetricEngine.ts`: Tính toán tuổi thai (GA), ngày dự sinh (EDD), tam cá nguyệt và các mốc sản khoa.
-  - `fetalGrowth.ts` & `intergrowthReference.ts`: Đối chiếu chỉ số sinh trắc thai nhi (BPD, HC, AC, FL, EFW) theo chuẩn tham chiếu.
+  - `fetalGrowth.ts`: Đối chiếu chỉ số sinh trắc thai nhi (BPD, HC, AC, FL, EFW) theo chuẩn tham chiếu Intergrowth-21st.
+  - `formatDate.ts`: Tiện ích định dạng ngày tháng.
+  - `audioSynth.ts`: Tổng hợp âm thanh nhịp tim thai (Web Audio API).
+- **Dữ liệu tham chiếu (`src/data/`):**
+  - `intergrowthReference.ts`: Bảng chuẩn tham chiếu sinh trắc Intergrowth-21st (dùng bởi `fetalGrowth.ts`).
   - `dangerSigns.ts`: Danh sách dấu hiệu cảnh báo cần liên hệ bác sĩ/cơ sở y tế.
+  - `pregnancyData.ts`: Dữ liệu tham chiếu thai kỳ tổng hợp (mốc phát triển theo tuần, v.v.).
+- **Custom Hooks (`src/hooks/`):**
+  - `usePregnancyDating.ts`: Hook tính tuổi thai và ngày dự sinh từ dữ liệu store.
 - **3D Visualization (`src/three/` & `src/components/BabyWomb3D.tsx`):**
   - Render thai nhi 3D trong tử cung theo tuần tuổi thai bằng Three.js + Web Worker (`fetusSdf.worker.ts`).
 - **UI Tabs & Modals (`src/components/`):**
