@@ -201,6 +201,7 @@ export type ToolsOpenSubView =
   | 'doctor_questions'
   | 'hospital_bag'
   | 'exercises'
+  | 'podcast_music'
   | 'qr_connect'
   | 'weight'
   | 'dating'

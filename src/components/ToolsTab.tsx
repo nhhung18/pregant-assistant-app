@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { getToolPath, parseToolSlug, TAB_PATHS } from '../routes';
 import {
   Calendar,
   Scale,
@@ -93,6 +95,9 @@ export const ToolsTab: React.FC = () => {
   const waterGlasses = waterCupsToday.dateISO === todayISO ? waterCupsToday.cups : 0;
   const waterGoal = 8;
 
+  const { toolId } = useParams<{ toolId?: string }>();
+  const navigate = useNavigate();
+
   const isDirectToolKey = (val: string | null): val is ToolKey =>
     Boolean(
       val &&
@@ -114,16 +119,22 @@ export const ToolsTab: React.FC = () => {
         ].includes(val)
     );
 
-  const [selectedTool, setSelectedTool] = useState<ToolKey | null>(
-    isDirectToolKey(activeSubModal) ? activeSubModal : null
-  );
+  const selectedTool: ToolKey | null = parseToolSlug(toolId);
+
+  const setSelectedTool = (tool: ToolKey | null) => {
+    if (tool) {
+      navigate(getToolPath(tool));
+    } else {
+      navigate(TAB_PATHS.tools);
+    }
+  };
 
   useEffect(() => {
     if (isDirectToolKey(activeSubModal)) {
-      setSelectedTool(activeSubModal);
+      navigate(getToolPath(activeSubModal), { replace: true });
       setActiveSubModal(null);
     }
-  }, [activeSubModal, setActiveSubModal]);
+  }, [activeSubModal, setActiveSubModal, navigate]);
 
   useEffect(() => {
     setIsFullScreenDetailOpen(Boolean(selectedTool));

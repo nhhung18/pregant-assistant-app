@@ -4,6 +4,8 @@
  */
 
 import React, { useEffect, useRef, useState, useMemo } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { TAB_PATHS, getTabFromPathname } from './routes';
 import {
   Home,
   Activity,
@@ -93,10 +95,12 @@ const IOS_TAB_VARIANTS = {
 };
 
 export default function App() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const activeTab = getTabFromPathname(location.pathname);
+
   const {
-    activeTab,
     isFullScreenDetailOpen,
-    setActiveTab,
     setIsSosOpen,
     darkMode,
     profile,
@@ -107,7 +111,6 @@ export default function App() {
     kickSessions,
     waterCupsToday,
     checkupResults,
-    selectedArticleId,
   } = usePregnancyStore();
 
   const dating = usePregnancyDating();
@@ -192,11 +195,12 @@ export default function App() {
   const handleTabChange = (nextTab: AppTab) => {
     setIsRightSidebarOpen(false);
     setIsBottomNavVisible(true);
-    if (nextTab === activeTab) return;
+    const targetPath = TAB_PATHS[nextTab];
+    if (location.pathname === targetPath) return;
     if (activeTab !== 'notifications') {
       setPreviousTab(activeTab);
     }
-    setActiveTab(nextTab);
+    navigate(targetPath);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -204,10 +208,10 @@ export default function App() {
     setIsRightSidebarOpen(false);
     setIsBottomNavVisible(true);
     if (activeTab === 'notifications') {
-      setActiveTab(previousTab || 'home');
+      navigate(TAB_PATHS[previousTab || 'home']);
     } else {
       setPreviousTab(activeTab);
-      setActiveTab('notifications');
+      navigate(TAB_PATHS.notifications);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -224,7 +228,7 @@ export default function App() {
     stopAudioTrack();
     setIsLogoutModalOpen(false);
     setIsRightSidebarOpen(false);
-    setActiveTab('settings');
+    navigate(TAB_PATHS.settings);
   };
 
   return (
@@ -512,45 +516,41 @@ export default function App() {
         <div className="flex-1 flex flex-col">
           <main className={`flex-1 w-full mx-auto overflow-x-clip ${isNotificationsFullScreen ? 'max-w-none px-0 pt-0 pb-0' : 'max-w-3xl px-4 sm:px-6 pt-5 pb-0'}`}>
             <AnimatePresence mode="wait" initial={false}>
-              {selectedArticleId ? (
-                <motion.div
-                  key={`article-page-${selectedArticleId}`}
-                  variants={IOS_TAB_VARIANTS}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                >
-                  <ArticlePage />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key={activeTab}
-                  variants={IOS_TAB_VARIANTS}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                >
-                  {activeTab === 'home' && (
-                    <HomeTab onOpenSos={() => setIsSosOpen(true)} />
-                  )}
-                  {activeTab === 'appointments' && <AppointmentTab />}
-                  {activeTab === 'discover' && (
-                    <DiscoverTab isBottomNavVisible={effectiveBottomNavVisible} />
-                  )}
-                  {activeTab === 'tools' && <ToolsTab />}
-                  {activeTab === 'journal' && <JournalTab />}
-                  {activeTab === 'profile' && <ProfileTab mode="profile" />}
-                  {activeTab === 'settings' && <ProfileTab mode="settings" />}
-                  {activeTab === 'notifications' && (
-                    <NotificationsTab
-                      readIds={readNotificationIds}
-                      onMarkRead={handleMarkOneRead}
-                      onMarkAllRead={handleMarkAllRead}
-                      onBack={() => handleTabChange(previousTab || 'home')}
-                    />
-                  )}
-                </motion.div>
-              )}
+              <motion.div
+                key={location.pathname.startsWith('/tools') ? 'tools-route' : location.pathname}
+                variants={IOS_TAB_VARIANTS}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+              >
+                <Routes location={location}>
+                  <Route path="/" element={<Navigate to="/home" replace />} />
+                  <Route path="/home" element={<HomeTab onOpenSos={() => setIsSosOpen(true)} />} />
+                  <Route path="/appointments" element={<AppointmentTab />} />
+                  <Route
+                    path="/discover"
+                    element={<DiscoverTab isBottomNavVisible={effectiveBottomNavVisible} />}
+                  />
+                  <Route path="/tools" element={<ToolsTab />} />
+                  <Route path="/tools/:toolId" element={<ToolsTab />} />
+                  <Route path="/journal" element={<JournalTab />} />
+                  <Route path="/profile" element={<ProfileTab mode="profile" />} />
+                  <Route path="/settings" element={<ProfileTab mode="settings" />} />
+                  <Route
+                    path="/notifications"
+                    element={
+                      <NotificationsTab
+                        readIds={readNotificationIds}
+                        onMarkRead={handleMarkOneRead}
+                        onMarkAllRead={handleMarkAllRead}
+                        onBack={() => handleTabChange(previousTab || 'home')}
+                      />
+                    }
+                  />
+                  <Route path="/articles/:articleId" element={<ArticlePage />} />
+                  <Route path="*" element={<Navigate to="/home" replace />} />
+                </Routes>
+              </motion.div>
             </AnimatePresence>
           </main>
         </div>
