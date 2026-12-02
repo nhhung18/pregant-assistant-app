@@ -80,6 +80,7 @@ export const ToolsTab: React.FC = () => {
     doctorQuestions,
     checkedBagItemIds,
     favoriteBabyNames,
+    kickSessions,
   } = usePregnancyStore();
 
   const currentDating = usePregnancyDating();
@@ -243,6 +244,11 @@ export const ToolsTab: React.FC = () => {
     );
   }, [checkupResults]);
 
+  const todayKickSessions = useMemo(
+    () => kickSessions.filter((s) => s.dateISO === todayISO),
+    [kickSessions, todayISO]
+  );
+
   const compactGroups: {
     groupTitle: string;
     items: {
@@ -256,6 +262,18 @@ export const ToolsTab: React.FC = () => {
     {
       groupTitle: 'Theo dõi hằng ngày',
       items: [
+        {
+          id: 'kick_counter',
+          name: 'Đếm thai máy (thai đạp)',
+          desc: 'Theo dõi 10 cử động của bé trong 2 giờ mỗi ngày',
+          status:
+            todayKickSessions.length > 0
+              ? `${todayKickSessions.length} phiên hôm nay`
+              : kickSessions.length > 0
+                ? `${kickSessions.length} phiên đã lưu`
+                : 'Chưa đếm hôm nay',
+          icon: Heart,
+        },
         {
           id: 'vitamins',
           name: 'Thuốc theo đơn',
