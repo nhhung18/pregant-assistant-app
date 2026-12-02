@@ -79,7 +79,7 @@ export const PWAInstallButton: React.FC = () => {
           }
         }}
         className="min-h-[40px] px-3.5 py-1.5 rounded-full liquid-glass-subcard text-[#4A3540] dark:text-[#FDF2F5] hover:bg-[#F8A4B8] hover:text-white transition-all text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-        title="Cài đặt ứng dụng An Tâm vào màn hình chính"
+        title="Cài đặt ứng dụng MD Care vào màn hình chính"
       >
         <Download className="w-3.5 h-3.5 shrink-0" />
         <span>Cài App</span>
@@ -90,7 +90,7 @@ export const PWAInstallButton: React.FC = () => {
           <div className="w-full max-w-sm rounded-3xl liquid-glass-modal p-6">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-base font-bold text-[#4A3540] dark:text-[#FDF2F5]">
-                Cài An Tâm lên màn hình chính 📱
+                Cài MD Care lên màn hình chính 📱
               </h3>
               <button
                 onClick={() => setShowGuideModal(false)}
@@ -103,7 +103,7 @@ export const PWAInstallButton: React.FC = () => {
             <p className="text-sm text-[#7A6170] dark:text-[#C5AAB8] leading-relaxed">
               {isIOS
                 ? '1. Nhấn vào nút Chia sẻ (Share) ở thanh công cụ trình duyệt Safari.\n2. Cuộn xuống và chọn "Thêm vào MH chính" (Add to Home Screen).'
-                : 'Ứng dụng An Tâm hỗ trợ chạy Offline 100%. Mẹ có thể nhấn biểu tượng Cài đặt (Install) trên thanh địa chỉ trình duyệt hoặc chọn "Thêm vào màn hình chính" trong menu trình duyệt nhé!'}
+                : 'Ứng dụng MD Care hỗ trợ chạy Offline 100%. Mẹ có thể nhấn biểu tượng Cài đặt (Install) trên thanh địa chỉ trình duyệt hoặc chọn "Thêm vào màn hình chính" trong menu trình duyệt nhé!'}
             </p>
             <button
               onClick={() => setShowGuideModal(false)}

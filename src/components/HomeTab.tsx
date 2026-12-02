@@ -1,18 +1,11 @@
-import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   AlertTriangle,
-  ChevronLeft,
   ChevronRight,
   Bookmark,
   MessageCircle,
   BookOpen,
 } from 'lucide-react';
-
-const BabyWomb3D = lazy(() => import('./BabyWomb3D'));
-
-const MODEL_MIN_WEEK = 5;
-const MODEL_MAX_WEEK = 40;
-const clampModelWeek = (w: number) => Math.min(MODEL_MAX_WEEK, Math.max(MODEL_MIN_WEEK, w));
 import { usePregnancyStore } from '../store/usePregnancyStore';
 import { usePregnancyDating } from '../hooks/usePregnancyDating';
 import { formatFullDate } from '../utils/formatDate';
@@ -61,13 +54,7 @@ export function HomeTab({ onOpenSos }: HomeTabProps) {
   } = usePregnancyStore();
 
   const dating = usePregnancyDating();
-  const currentModelWeek = clampModelWeek(dating.weeks);
-  // Tuần đang xem trên mô hình 3D (mặc định = tuần hiện tại, có thể lướt xem tuần khác)
-  const [viewWeek, setViewWeek] = useState(currentModelWeek);
-  useEffect(() => setViewWeek(currentModelWeek), [currentModelWeek]);
-  const isCurrentWeek = viewWeek === currentModelWeek;
-  const shownWeek = isCurrentWeek ? dating.weeks : viewWeek;
-  const weekInfo = useMemo(() => getMilestoneForWeek(shownWeek), [shownWeek]);
+  const weekInfo = useMemo(() => getMilestoneForWeek(dating.weeks), [dating.weeks]);
 
   const articlesByCategory = useMemo(() => {
     const grouped: Record<ArticleCategory, DiscoverItem[]> = {
@@ -127,86 +114,12 @@ export function HomeTab({ onOpenSos }: HomeTabProps) {
       <div className="liquid-glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <h2 className="text-sm sm:text-base font-extrabold text-[#4A3540]">
-            Em bé tuần {shownWeek}
-            {!isCurrentWeek && (
-              <span className="ml-1.5 text-[11px] font-semibold text-[#7A6170]">(xem trước)</span>
-            )}
+            Em bé tuần {dating.weeks}
           </h2>
           <span className="text-xs font-bold text-[#D96B84]">
             {weekInfo.fruitEmoji} Cỡ {weekInfo.fruitName.toLowerCase()}
           </span>
         </div>
-
-        {/* Mô hình 3D em bé trong bụng mẹ */}
-        <Suspense
-          fallback={
-            <div
-              className="h-[300px] sm:h-[380px] rounded-2xl flex items-center justify-center text-5xl animate-pulse"
-              style={{
-                background:
-                  'radial-gradient(120% 90% at 50% 45%, #b0583f 0%, #7a3022 45%, #3a120c 100%)',
-              }}
-              aria-hidden
-            >
-              {weekInfo.fruitEmoji}
-            </div>
-          }
-        >
-          <BabyWomb3D
-            week={viewWeek}
-            fallbackEmoji={weekInfo.fruitEmoji}
-            className="h-[300px] sm:h-[380px]"
-          >
-            <div className="absolute top-2.5 left-2.5 z-10 rounded-full bg-black/25 backdrop-blur-sm px-3 py-1 text-[11px] font-bold text-white">
-              {viewWeek <= 8 ? 'Phôi thai' : 'Thai nhi'} · tuần {viewWeek}
-            </div>
-
-            {/* Thanh chuyển tuần */}
-            <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setViewWeek((w) => clampModelWeek(w - 1))}
-                disabled={viewWeek <= MODEL_MIN_WEEK}
-                aria-label="Tuần trước"
-                className="w-9 h-9 shrink-0 rounded-full bg-white/85 text-[#D96B84] flex items-center justify-center disabled:opacity-40 cursor-pointer disabled:cursor-default"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <input
-                type="range"
-                min={MODEL_MIN_WEEK}
-                max={MODEL_MAX_WEEK}
-                step={1}
-                value={viewWeek}
-                onChange={(e) => setViewWeek(Number(e.target.value))}
-                aria-label="Chọn tuần thai để xem mô hình"
-                className="flex-1 min-w-0 accent-[#F8A4B8] cursor-pointer"
-              />
-              <button
-                type="button"
-                onClick={() => setViewWeek((w) => clampModelWeek(w + 1))}
-                disabled={viewWeek >= MODEL_MAX_WEEK}
-                aria-label="Tuần sau"
-                className="w-9 h-9 shrink-0 rounded-full bg-white/85 text-[#D96B84] flex items-center justify-center disabled:opacity-40 cursor-pointer disabled:cursor-default"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-              {!isCurrentWeek && (
-                <button
-                  type="button"
-                  onClick={() => setViewWeek(currentModelWeek)}
-                  className="h-9 shrink-0 rounded-full bg-[#D96B84] text-white px-3 text-[11px] font-bold cursor-pointer"
-                >
-                  Tuần này
-                </button>
-              )}
-            </div>
-          </BabyWomb3D>
-        </Suspense>
-
-        <p className="text-[11px] text-[#7A6170] -mt-1">
-          Mô hình minh họa, không theo tỉ lệ thực tế.
-        </p>
 
         <div className="grid grid-cols-2 gap-2.5">
           <div className="liquid-glass-subcard rounded-2xl p-3">
@@ -283,7 +196,6 @@ export function HomeTab({ onOpenSos }: HomeTabProps) {
                 key={category}
                 className="liquid-glass-card rounded-3xl p-4 sm:p-5 space-y-3.5"
               >
-                {/* Category Section Header */}
                 <div className="flex items-center justify-between gap-2 border-b border-[#E8899E]/20 pb-2.5">
                   <div>
                     <div className="flex items-center gap-2">
@@ -299,7 +211,6 @@ export function HomeTab({ onOpenSos }: HomeTabProps) {
                   </span>
                 </div>
 
-                {/* Articles Grid inside this Category */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {list.map((article) => {
                     const isSaved = savedArticleIds.includes(article.id);
@@ -324,7 +235,6 @@ export function HomeTab({ onOpenSos }: HomeTabProps) {
                         className="liquid-glass-subcard hover:bg-white/85 rounded-2xl overflow-hidden flex flex-col justify-between transition-all cursor-pointer group"
                       >
                         <div>
-                          {/* Article Cover Image */}
                           <div className="relative w-full h-36 overflow-hidden">
                             <img
                               src={article.imageUrl}
@@ -351,26 +261,20 @@ export function HomeTab({ onOpenSos }: HomeTabProps) {
                           </div>
 
                           <div className="p-3.5 space-y-1.5">
-                            {/* Clean metadata line: Category only (no duration) */}
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-[11px] font-bold text-[#D96B84]">
                                 {article.category}
                               </span>
                             </div>
-
-                            {/* Article Title */}
                             <h4 className="text-sm font-extrabold text-[#4A3540] group-hover:text-[#D96B84] transition-colors leading-snug">
                               {article.title}
                             </h4>
-
-                            {/* Short Summary Description */}
                             <p className="text-xs text-[#7A6170] leading-relaxed line-clamp-2">
                               {article.subtitle}
                             </p>
                           </div>
                         </div>
 
-                        {/* Card Footer: Opinion count & Read action */}
                         <div className="px-3.5 pb-3 pt-2 border-t border-white/70 flex items-center justify-between text-[11px] text-[#7A6170]">
                           <span className="inline-flex items-center gap-1 font-semibold">
                             <MessageCircle className="w-3.5 h-3.5 text-[#D96B84]" />

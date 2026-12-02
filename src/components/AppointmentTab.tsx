@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Plus,
   Calendar,
@@ -28,6 +29,11 @@ import {
   getCentileCurve,
   checkBiometryUnitHint,
 } from '../utils/fetalGrowth';
+import {
+  flagUmbilicalDoppler,
+  flagUrineDipstick,
+  UrineDipstickLevel,
+} from '../utils/obstetricEngine';
 import { FetalMetricKey } from '../data/intergrowthReference';
 import { UltrasoundCameraModal } from './UltrasoundCameraModal';
 import { PdfExportModal } from './PdfExportModal';
@@ -110,6 +116,7 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
     checkupSubView,
     selectedCheckupId,
     setCheckupSubView,
+    setIsFullScreenDetailOpen,
   } = usePregnancyStore();
   const dating = usePregnancyDating();
 
@@ -137,6 +144,7 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
       setSubScreen('chart');
       setCheckupSubView('overview');
     } else if (checkupSubView === 'scan_ai') {
+      setSubScreen('add');
       setShowCameraModal(true);
       setCheckupSubView('overview');
     } else if (checkupSubView === 'schedule_modal') {
@@ -177,12 +185,23 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
   const [efwGrams, setEfwGrams] = useState('');
   const [fetalHeartRate, setFetalHeartRate] = useState('');
   const [afiCm, setAfiCm] = useState('');
+  const [umbASd, setUmbASd] = useState('');
+  const [umbAPi, setUmbAPi] = useState('');
+  const [umbARi, setUmbARi] = useState('');
+  const [mcaPi, setMcaPi] = useState('');
+  const [urineProtein, setUrineProtein] = useState<UrineDipstickLevel>('neg');
+  const [urineGlucose, setUrineGlucose] = useState<UrineDipstickLevel>('neg');
   const [doctorNotes, setDoctorNotes] = useState('');
   const [photoDataUrl, setPhotoDataUrl] = useState('');
   const [newQuestionText, setNewQuestionText] = useState('');
 
   // Growth Chart state (Phase 2.F)
   const [activeChartChip, setActiveChartChip] = useState<ChartChip>('efw');
+
+  useEffect(() => {
+    setIsFullScreenDetailOpen(subScreen === 'add');
+    return () => setIsFullScreenDetailOpen(false);
+  }, [subScreen, setIsFullScreenDetailOpen]);
 
   const sortedResultsDesc = useMemo(
     () => [...checkupResults].sort((a, b) => b.dateISO.localeCompare(a.dateISO)),
@@ -218,6 +237,12 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
     setEfwGrams('');
     setFetalHeartRate('');
     setAfiCm('');
+    setUmbASd('');
+    setUmbAPi('');
+    setUmbARi('');
+    setMcaPi('');
+    setUrineProtein('neg');
+    setUrineGlucose('neg');
     setDoctorNotes('');
     setPhotoDataUrl('');
     setSubScreen('add');
@@ -274,6 +299,12 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
       efwGrams: finalEfw,
       fetalHeartRate: numOrUndef(fetalHeartRate),
       afiCm: numOrUndef(afiCm),
+      umbASd: numOrUndef(umbASd),
+      umbAPi: numOrUndef(umbAPi),
+      umbARi: numOrUndef(umbARi),
+      mcaPi: numOrUndef(mcaPi),
+      urineProtein: urineProtein === 'neg' ? undefined : urineProtein,
+      urineGlucose: urineGlucose === 'neg' ? undefined : urineGlucose,
       doctorAdvice: doctorNotes.trim(),
       photoDataUrl: photoDataUrl || undefined,
       source: 'manual',
@@ -322,53 +353,18 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
   );
 
   // ============================================================================
-  // SUB-SCREEN 2.D: THÊM LẦN KHÁM
+  // COMPUTED VALUES FOR ADD SCREEN (needed regardless of subScreen)
   // ============================================================================
-  if (subScreen === 'add') {
-    const wNum = Number(gaWeeksInput) || dating.weeks;
-    const bpdHint = bpdMm ? checkBiometryUnitHint('BPD', Number(bpdMm), wNum) : null;
-    const hcHint = hcMm ? checkBiometryUnitHint('HC', Number(hcMm), wNum) : null;
-    const acHint = acMm ? checkBiometryUnitHint('AC', Number(acMm), wNum) : null;
-    const flHint = flMm ? checkBiometryUnitHint('FL', Number(flMm), wNum) : null;
+  const addScreenWNum = Number(gaWeeksInput) || dating.weeks;
+  const bpdHint = bpdMm ? checkBiometryUnitHint('BPD', Number(bpdMm), addScreenWNum) : null;
+  const hcHint = hcMm ? checkBiometryUnitHint('HC', Number(hcMm), addScreenWNum) : null;
+  const acHint = acMm ? checkBiometryUnitHint('AC', Number(acMm), addScreenWNum) : null;
+  const flHint = flMm ? checkBiometryUnitHint('FL', Number(flMm), addScreenWNum) : null;
 
-    return (
-      <div className="min-h-screen pb-32 space-y-4">
-        <div className="flex items-center justify-between gap-3 pt-1">
-          <button
-            type="button"
-            onClick={() => setSubScreen('overview')}
-            aria-label="Quay lại tổng quan khám thai"
-            className="liquid-glass-btn min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center text-[#4A3540]"
-          >
-            <ArrowLeft className="w-5 h-5" />
-          </button>
-          <h1 className="text-lg font-extrabold text-[#4A3540]">Thêm lần khám</h1>
-          <div className="w-11" />
-        </div>
 
-        <button
-          type="button"
-          onClick={() => setShowCameraModal(true)}
-          className="w-full text-left rounded-3xl p-4 bg-[#FCEEF2] border-2 border-[#E8899E]/50 hover:border-[#D96B84] transition-all flex items-center gap-4 shadow-sm"
-        >
-          <div className="w-12 h-12 rounded-2xl bg-[#D96B84] text-white flex items-center justify-center shrink-0">
-            <Camera className="w-6 h-6" />
-          </div>
-          <div className="flex-1">
-            <p className="text-sm font-bold text-[#4A3540]">Chụp phiếu siêu âm</p>
-            <p className="text-xs text-[#7A6170] mt-0.5 leading-relaxed">
-              AI điền số giúp mẹ, mẹ kiểm tra lại trước khi lưu
-            </p>
-          </div>
-          <ChevronRight className="w-5 h-5 text-[#D96B84] shrink-0" />
-        </button>
 
-        <div className="flex items-center gap-3 py-1">
-          <div className="flex-1 h-px bg-[#E8899E]/30" />
-          <span className="text-xs font-semibold text-[#7A6170]">hoặc nhập tay</span>
-          <div className="flex-1 h-px bg-[#E8899E]/30" />
-        </div>
-
+  // ADD SCREEN FORM JSX (moved to overlay at bottom of overview return)
+  const addScreenJSX = (
         <form onSubmit={handleSaveCheckupResult} className="space-y-4">
           <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
             <h2 className="text-sm font-bold text-[#4A3540]">Thông tin chung</h2>
@@ -558,6 +554,92 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
           </div>
 
           <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
+            <h2 className="text-sm font-bold text-[#4A3540]">Doppler động mạch rốn</h2>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">S/D</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={umbASd}
+                  onChange={(e) => setUmbASd(e.target.value)}
+                  placeholder="2.5"
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">PI</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={umbAPi}
+                  onChange={(e) => setUmbAPi(e.target.value)}
+                  placeholder="1.1"
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">RI</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={umbARi}
+                  onChange={(e) => setUmbARi(e.target.value)}
+                  placeholder="0.6"
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">MCA PI</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={mcaPi}
+                  onChange={(e) => setMcaPi(e.target.value)}
+                  placeholder="1.5"
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
+            <h2 className="text-sm font-bold text-[#4A3540]">Xét nghiệm nước tiểu</h2>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">Protein</label>
+                <select
+                  value={urineProtein}
+                  onChange={(e) => setUrineProtein(e.target.value as UrineDipstickLevel)}
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                >
+                  <option value="neg">Âm tính</option>
+                  <option value="trace">Vết (trace)</option>
+                  <option value="1+">1+</option>
+                  <option value="2+">2+</option>
+                  <option value="3+">3+</option>
+                  <option value="4+">4+</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-[#7A6170] block mb-1">Glucose</label>
+                <select
+                  value={urineGlucose}
+                  onChange={(e) => setUrineGlucose(e.target.value as UrineDipstickLevel)}
+                  className="liquid-glass-input w-full min-h-[44px] px-3 py-2 rounded-xl text-sm font-semibold text-[#4A3540]"
+                >
+                  <option value="neg">Âm tính</option>
+                  <option value="trace">Vết (trace)</option>
+                  <option value="1+">1+</option>
+                  <option value="2+">2+</option>
+                  <option value="3+">3+</option>
+                  <option value="4+">4+</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
             <h2 className="text-sm font-bold text-[#4A3540]">Lời dặn của bác sĩ</h2>
             <textarea
               rows={3}
@@ -597,7 +679,7 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
             </div>
           </div>
 
-          <div className="sticky bottom-20 z-20 pt-2">
+          <div className="pt-2 pb-4">
             <button
               type="submit"
               className="liquid-glass-btn-primary w-full min-h-[44px] py-3.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 shadow-lg"
@@ -608,18 +690,7 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
           </div>
         </form>
 
-        <UltrasoundCameraModal
-          isOpen={showCameraModal}
-          onClose={() => setShowCameraModal(false)}
-          onSaved={(newId) => {
-            setSelectedResultId(newId);
-            setSubScreen('detail');
-          }}
-        />
-      </div>
-    );
-  }
-
+  );
   // ============================================================================
   // SUB-SCREEN 2.E: CHI TIẾT LẦN KHÁM
   // ============================================================================
@@ -827,6 +898,75 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
             </div>
           </div>
         </div>
+
+        {(result.umbASd !== undefined || result.umbAPi !== undefined ||
+          result.umbARi !== undefined || result.mcaPi !== undefined) && (() => {
+          const dFlag = flagUmbilicalDoppler(result.gaWeeks, result.umbASd, result.umbAPi);
+          return (
+            <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
+              <h2 className="text-sm font-bold text-[#4A3540]">Doppler động mạch rốn</h2>
+              <div className="grid grid-cols-2 gap-2.5">
+                {result.umbASd !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">S/D</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.umbASd}</span>
+                  </div>
+                )}
+                {result.umbAPi !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">PI</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.umbAPi}</span>
+                  </div>
+                )}
+                {result.umbARi !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">RI</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.umbARi}</span>
+                  </div>
+                )}
+                {result.mcaPi !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">MCA PI</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.mcaPi}</span>
+                  </div>
+                )}
+              </div>
+              {dFlag.abnormal && (
+                <p className="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2">
+                  {dFlag.message}
+                </p>
+              )}
+            </div>
+          );
+        })()}
+
+        {(result.urineProtein !== undefined || result.urineGlucose !== undefined) && (() => {
+          const uFlag = flagUrineDipstick(result.urineProtein, result.urineGlucose);
+          return (
+            <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
+              <h2 className="text-sm font-bold text-[#4A3540]">Xét nghiệm nước tiểu</h2>
+              <div className="grid grid-cols-2 gap-2.5">
+                {result.urineProtein !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">Protein</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.urineProtein}</span>
+                  </div>
+                )}
+                {result.urineGlucose !== undefined && (
+                  <div className="liquid-glass-subcard rounded-2xl p-3">
+                    <span className="text-xs text-[#7A6170] block">Glucose</span>
+                    <span className="text-sm font-extrabold text-[#4A3540]">{result.urineGlucose}</span>
+                  </div>
+                )}
+              </div>
+              {(uFlag.proteinPositive || uFlag.glucosePositive) && (
+                <p className="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2">
+                  {uFlag.message}
+                </p>
+              )}
+            </div>
+          );
+        })()}
 
         {(result.doctorAdvice || result.photoDataUrl) && (
           <div className="liquid-glass-card rounded-3xl p-4 space-y-3">
@@ -1510,9 +1650,16 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
         )}
       </div>
 
+      <AnimatePresence>
       {showAppointmentModal && (
         <div className="fixed inset-0 z-[140] liquid-glass-backdrop flex items-center justify-center p-4">
-          <div className="liquid-glass-modal rounded-3xl p-5 w-full max-w-md space-y-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            transition={{ type: 'spring', stiffness: 440, damping: 32, mass: 0.72 }}
+            className="liquid-glass-modal rounded-3xl p-5 w-full max-w-md space-y-4"
+          >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-[#4A3540]">Ghi lịch hẹn khám thai</h3>
               <button
@@ -1589,9 +1736,84 @@ export function AppointmentTab({ initialView = 'overview' }: AppointmentTabProps
                 Lưu lịch nhắc
               </button>
             </form>
-          </div>
+          </motion.div>
         </div>
       )}
+      </AnimatePresence>
+
+      {/* ================================================================
+          THÊM LẦN KHÁM — FULL-SCREEN OVERLAY PAGE
+          ================================================================ */}
+      <AnimatePresence>
+        {subScreen === 'add' && (
+          <motion.div
+            key="add-checkup-page"
+            initial={{ opacity: 0, x: '100%' }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: '100%' }}
+            transition={{ type: 'spring', stiffness: 380, damping: 36, mass: 0.9 }}
+            className="fixed inset-0 z-40 flex flex-col liquid-glass-canvas"
+          >
+            {/* Sticky header — replaces app header */}
+            <div className="liquid-glass-bar border-b shrink-0">
+              <div className="max-w-3xl mx-auto px-4 sm:px-6 h-15 flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSubScreen('overview')}
+                  aria-label="Quay lại tổng quan khám thai"
+                  className="liquid-glass-btn min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center text-[#D96B84] cursor-pointer active:scale-95 transition-transform"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                </button>
+                <div className="leading-tight">
+                  <h1 className="text-xl font-extrabold text-[#4A3540]">Thêm lần khám</h1>
+                  <p className="text-xs font-medium text-[#7A6170]">Nhập thủ công hoặc chụp phiếu siêu âm</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Scrollable content */}
+            <div className="flex-1 overflow-y-auto">
+              <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 pb-10 space-y-4">
+                {/* AI camera scan */}
+                <button
+                  type="button"
+                  onClick={() => setShowCameraModal(true)}
+                  className="w-full text-left rounded-3xl p-4 bg-[#FCEEF2] border-2 border-[#E8899E]/50 hover:border-[#D96B84] transition-all flex items-center gap-4 shadow-sm"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-[#D96B84] text-white flex items-center justify-center shrink-0">
+                    <Camera className="w-6 h-6" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm font-bold text-[#4A3540]">Chụp phiếu siêu âm</p>
+                    <p className="text-xs text-[#7A6170] mt-0.5 leading-relaxed">
+                      AI điền số giúp mẹ, mẹ kiểm tra lại trước khi lưu
+                    </p>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-[#D96B84] shrink-0" />
+                </button>
+
+                <div className="flex items-center gap-3 py-1">
+                  <div className="flex-1 h-px bg-[#E8899E]/30" />
+                  <span className="text-xs font-semibold text-[#7A6170]">hoặc nhập tay</span>
+                  <div className="flex-1 h-px bg-[#E8899E]/30" />
+                </div>
+
+                {addScreenJSX}
+              </div>
+            </div>
+
+            <UltrasoundCameraModal
+              isOpen={showCameraModal}
+              onClose={() => setShowCameraModal(false)}
+              onSaved={(newId) => {
+                setSelectedResultId(newId);
+                setSubScreen('detail');
+              }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

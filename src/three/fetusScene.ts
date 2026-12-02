@@ -860,7 +860,14 @@ export function createFetusScene(
 
     // Căn giữa & scale theo khối cầu bao để em bé luôn nằm trọn trong túi ối
     fetus.root.updateMatrixWorld(true);
-    const bounds = new THREE.Box3().setFromObject(fetus.root).getBoundingSphere(new THREE.Sphere());
+    // Tính bounds chỉ từ mesh visible (loại bỏ outlier đã được ẩn)
+    const visibleBox = new THREE.Box3();
+    fetus.root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (mesh.isMesh && mesh.visible) visibleBox.expandByObject(mesh);
+    });
+    const boundsBox = visibleBox.isEmpty() ? new THREE.Box3().setFromObject(fetus.root) : visibleBox;
+    const bounds = boundsBox.getBoundingSphere(new THREE.Sphere());
     fetus.root.position.copy(bounds.center).negate();
 
     const holder = new THREE.Group();
@@ -934,15 +941,9 @@ export function createFetusScene(
     cancelReq = null;
     const token = ++loadToken;
 
-    if (week <= 8) {
-      setLoading(false);
-      install(buildEmbryo(week), week, true);
-      return;
-    }
-
     setLoading(true);
     void (async () => {
-      // 1) Model chuyên nghiệp (.glb) nếu được khai báo
+      // 1) Kiểm tra manifest trước — nếu có GLB thì dùng GLB, bỏ qua embryo/SDF
       const entries = await loadFetusManifest();
       if (token !== loadToken) return;
       const entry = findGlbEntry(entries, week);
@@ -969,7 +970,12 @@ export function createFetusScene(
         }
       }
       if (token !== loadToken) return;
-      // 2) Lưới SDF: preview nhanh → bản chi tiết
+      // 2) Fallback: phôi thai hoặc lưới SDF
+      if (week <= 8) {
+        setLoading(false);
+        install(buildEmbryo(week), week, true);
+        return;
+      }
       let first = true;
       cancelReq = requestFetusMesh(week, (data, quality) => {
         if (token !== loadToken) return;

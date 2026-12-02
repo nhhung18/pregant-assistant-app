@@ -131,6 +131,12 @@ export interface CheckupResult {
   efwGrams?: number;
   fetalHeartRate?: number;
   afiCm?: number;
+  umbASd?: number;
+  umbAPi?: number;
+  umbARi?: number;
+  mcaPi?: number;
+  urineProtein?: import('../utils/obstetricEngine').UrineDipstickLevel;
+  urineGlucose?: import('../utils/obstetricEngine').UrineDipstickLevel;
   doctorAdvice: string;
   photoDataUrl?: string;
   source: 'manual' | 'ai' | 'doctor';
@@ -835,7 +841,7 @@ export const usePregnancyStore = create<PregnancyStoreState>()(
         const payload = {
           schemaVersion: CURRENT_SCHEMA_VERSION,
           exportedAt: new Date().toISOString(),
-          app: 'An Tâm — Trợ lý thai kỳ',
+          app: 'MD Care — Trợ lý thai kỳ',
           consent: s.consent,
           profile: s.profile,
           kickSessions: s.kickSessions,
@@ -1001,7 +1007,7 @@ export const usePregnancyStore = create<PregnancyStoreState>()(
             ? 'Mẹ bầu ẩn danh'
             : state.profile.momName
             ? `Mẹ ${state.profile.momName}`
-            : 'Mẹ bầu An Tâm';
+            : 'Mẹ bầu MD Care';
           const newComment: ArticleComment = {
             id: `ac-${Date.now()}`,
             articleId,
@@ -1047,7 +1053,7 @@ export const usePregnancyStore = create<PregnancyStoreState>()(
             ? 'Mẹ bầu ẩn danh'
             : state.profile.momName
             ? `Mẹ ${state.profile.momName}`
-            : 'Mẹ bầu An Tâm';
+            : 'Mẹ bầu MD Care';
           const handleSlug = payload.isAnonymous
             ? 'mebau.andanh'
             : state.profile.momName
@@ -1152,7 +1158,7 @@ export const usePregnancyStore = create<PregnancyStoreState>()(
             ? 'Mẹ bầu ẩn danh'
             : state.profile.momName
             ? `Mẹ ${state.profile.momName}`
-            : 'Mẹ bầu An Tâm';
+            : 'Mẹ bầu MD Care';
           const handleSlug = isAnonymous
             ? 'mebau.andanh'
             : state.profile.momName

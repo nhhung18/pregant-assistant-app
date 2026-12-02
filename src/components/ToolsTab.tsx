@@ -395,8 +395,8 @@ export const ToolsTab: React.FC = () => {
                           <Icon className="w-5 h-5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h3 className="text-sm font-extrabold text-[#4A3540]">{tool.title}</h3>
-                          <p className="text-xs text-[#7A6170] mt-0.5 leading-relaxed">
+                          <h3 className="text-base font-extrabold text-[#4A3540]">{tool.title}</h3>
+                          <p className="text-sm text-[#7A6170] mt-0.5 leading-relaxed">
                             {tool.desc}
                           </p>
                         </div>
@@ -439,7 +439,7 @@ export const ToolsTab: React.FC = () => {
                         </div>
                         <div className="min-w-0 flex-1 space-y-1">
                           <div className="flex items-start justify-between gap-2 flex-wrap">
-                            <p className="text-xs sm:text-sm font-extrabold text-[#4A3540] leading-snug">
+                            <p className="text-sm sm:text-base font-extrabold text-[#4A3540] leading-snug">
                               {item.name}
                             </p>
                             <span className="px-2 py-0.5 rounded-full bg-[#FCEEF2] text-[#D96B84] text-[10px] font-bold shrink-0">
@@ -525,7 +525,7 @@ export const ToolsTab: React.FC = () => {
                   <div className="space-y-5">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold mb-1 text-[#4A3540]">
+                        <label className="block text-sm font-semibold mb-1 text-[#4A3540]">
                           Chiều cao (cm)
                         </label>
                         <input
@@ -536,7 +536,7 @@ export const ToolsTab: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold mb-1 text-[#4A3540]">
+                        <label className="block text-sm font-semibold mb-1 text-[#4A3540]">
                           Cân trước bầu (kg)
                         </label>
                         <input
@@ -548,7 +548,7 @@ export const ToolsTab: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold mb-1 text-[#4A3540]">
+                        <label className="block text-sm font-semibold mb-1 text-[#4A3540]">
                           Cân hiện tại (kg)
                         </label>
                         <input
@@ -560,7 +560,7 @@ export const ToolsTab: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold mb-1 text-[#4A3540]">
+                        <label className="block text-sm font-semibold mb-1 text-[#4A3540]">
                           Tuần thai
                         </label>
                         <input
@@ -577,7 +577,7 @@ export const ToolsTab: React.FC = () => {
                     <div className="rounded-3xl liquid-glass-subcard p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <p className="text-xs text-[#7A6170]">
+                          <p className="text-sm text-[#7A6170]">
                             BMI trước bầu: <strong className="tabular-nums">{weightRes.bmi}</strong> ·{' '}
                             {weightRes.bmiLabel}
                           </p>
@@ -600,7 +600,7 @@ export const ToolsTab: React.FC = () => {
                         </div>
                       </div>
 
-                      <p className="text-xs text-[#4A3540] leading-relaxed">
+                      <p className="text-sm text-[#4A3540] leading-relaxed">
                         {weightRes.friendlyAdvice}
                       </p>
                       <p className="text-[11px] text-[#7A6170]">Đang chờ bác sĩ duyệt</p>
@@ -634,7 +634,7 @@ export const ToolsTab: React.FC = () => {
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="text-xs font-semibold text-[#7A6170] block mb-1">
+                        <label className="text-sm font-semibold text-[#7A6170] block mb-1">
                           Huyết áp tâm thu (mmHg)
                         </label>
                         <input
@@ -645,7 +645,7 @@ export const ToolsTab: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-semibold text-[#7A6170] block mb-1">
+                        <label className="text-sm font-semibold text-[#7A6170] block mb-1">
                           Huyết áp tâm trương (mmHg)
                         </label>
                         <input
@@ -691,7 +691,7 @@ export const ToolsTab: React.FC = () => {
                     </button>
 
                     {bpSavedMsg && (
-                      <p className="text-xs font-semibold text-emerald-700">
+                      <p className="text-sm font-semibold text-emerald-700">
                         Đã lưu số đo huyết áp vào hồ sơ theo dõi của mẹ.
                       </p>
                     )}
@@ -740,7 +740,7 @@ export const ToolsTab: React.FC = () => {
                             key={m.id}
                             type="button"
                             onClick={() => setDatingMethod(m.id as DatingMethod)}
-                            className={`relative min-h-[44px] px-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                            className={`relative min-h-[44px] px-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                               active ? 'text-[#C95B75] font-bold' : 'text-[#6E5563]'
                             }`}
                           >
@@ -759,7 +759,7 @@ export const ToolsTab: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold mb-1.5 text-[#4A3540]">
+                        <label className="block text-sm font-semibold mb-1.5 text-[#4A3540]">
                           {datingMethod === 'lmp'
                             ? 'Ngày đầu kỳ kinh cuối'
                             : datingMethod === 'edd'
@@ -776,7 +776,7 @@ export const ToolsTab: React.FC = () => {
 
                       {datingMethod === 'lmp' && (
                         <div>
-                          <label className="block text-xs font-semibold mb-1.5 text-[#4A3540]">
+                          <label className="block text-sm font-semibold mb-1.5 text-[#4A3540]">
                             Chu kỳ kinh trung bình (ngày)
                           </label>
                           <input
@@ -792,7 +792,7 @@ export const ToolsTab: React.FC = () => {
 
                       {datingMethod === 'ivf' && (
                         <div>
-                          <label className="block text-xs font-semibold mb-1.5 text-[#4A3540]">
+                          <label className="block text-sm font-semibold mb-1.5 text-[#4A3540]">
                             Tuổi phôi
                           </label>
                           <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl liquid-glass-subcard">
@@ -803,7 +803,7 @@ export const ToolsTab: React.FC = () => {
                                   key={d}
                                   type="button"
                                   onClick={() => setIvfDay(d as 3 | 5)}
-                                  className={`relative min-h-[44px] rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                                  className={`relative min-h-[44px] rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                                     active ? 'text-[#C95B75] font-bold' : 'text-[#6E5563]'
                                   }`}
                                 >
@@ -826,19 +826,19 @@ export const ToolsTab: React.FC = () => {
                     <div className="rounded-3xl liquid-glass-subcard p-5 space-y-3">
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                         <div>
-                          <p className="text-xs text-[#7A6170]">Tuổi thai hôm nay</p>
+                          <p className="text-sm text-[#7A6170]">Tuổi thai hôm nay</p>
                           <p className="text-lg font-bold text-[#D96B84] tabular-nums">
                             {datingRes.weeks} tuần {datingRes.days} ngày
                           </p>
                         </div>
                         <div>
-                          <p className="text-xs text-[#7A6170]">Ngày dự kiến sinh</p>
+                          <p className="text-sm text-[#7A6170]">Ngày dự kiến sinh</p>
                           <p className="text-lg font-bold text-[#4A3540] tabular-nums">
                             {formatFullDate(datingRes.eddDate)}
                           </p>
                         </div>
                         <div>
-                          <p className="text-xs text-[#7A6170]">Đếm ngược</p>
+                          <p className="text-sm text-[#7A6170]">Đếm ngược</p>
                           <p className="text-lg font-bold text-emerald-700 tabular-nums">
                             Còn {datingRes.remainingDays} ngày
                           </p>
@@ -884,7 +884,7 @@ export const ToolsTab: React.FC = () => {
                               key={u.id}
                               type="button"
                               onClick={() => setOgttUnit(u.id as 'mmol' | 'mgdl')}
-                              className={`relative min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                              className={`relative min-h-[44px] px-3.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                                 active ? 'text-[#C95B75] font-bold' : 'text-[#6E5563]'
                               }`}
                             >
@@ -904,7 +904,7 @@ export const ToolsTab: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold mb-1 text-[#4A3540]">
+                        <label className="block text-sm font-semibold mb-1 text-[#4A3540]">
                           1. Lúc đói (&lt; {ogttUnit === 'mmol' ? '5.1' : '92'})
                         </label>
                         <input
@@ -916,7 +916,7 @@ export const ToolsTab: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold mb-1 text-[#4A3540]">
+                        <label className="block text-sm font-semibold mb-1 text-[#4A3540]">
                           2. Sau 1 giờ (&lt; {ogttUnit === 'mmol' ? '10.0' : '180'})
                         </label>
                         <input
@@ -928,7 +928,7 @@ export const ToolsTab: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold mb-1 text-[#4A3540]">
+                        <label className="block text-sm font-semibold mb-1 text-[#4A3540]">
                           3. Sau 2 giờ (&lt; {ogttUnit === 'mmol' ? '8.5' : '153'})
                         </label>
                         <input
@@ -956,7 +956,7 @@ export const ToolsTab: React.FC = () => {
                         )}
                         <h3 className="text-base font-bold text-[#4A3540]">{ogttRes.headline}</h3>
                       </div>
-                      <p className="text-xs text-[#4A3540] leading-relaxed">
+                      <p className="text-sm text-[#4A3540] leading-relaxed">
                         {ogttRes.friendlyExplanation}
                       </p>
                       <p className="text-[11px] text-[#7A6170]">Đang chờ bác sĩ duyệt</p>
@@ -1018,10 +1018,10 @@ export const ToolsTab: React.FC = () => {
 
                     <div className="rounded-3xl liquid-glass-subcard p-5 space-y-3">
                       <h3 className="text-base font-bold text-[#D96B84]">{peRes.headline}</h3>
-                      <p className="text-xs text-[#4A3540] leading-relaxed">
+                      <p className="text-sm text-[#4A3540] leading-relaxed">
                         {peRes.friendlyMessage}
                       </p>
-                      <ul className="space-y-1 text-xs text-[#4A3540] list-disc list-inside">
+                      <ul className="space-y-1 text-sm text-[#4A3540] list-disc list-inside">
                         {peRes.actionChecklist.map((act, i) => (
                           <li key={i}>{act}</li>
                         ))}
@@ -1075,7 +1075,7 @@ const PrescriptionMedicineView: React.FC = () => {
   return (
     <div className="space-y-5">
       {vitamins.length === 0 ? (
-        <div className="p-4 rounded-2xl bg-white/55 text-xs text-[#7A6170]">
+        <div className="p-4 rounded-2xl bg-white/55 text-sm text-[#7A6170]">
           Chưa có thuốc theo đơn nào được ghi. Mẹ hãy thêm thuốc theo đơn bác sĩ kê ở khung bên dưới.
         </div>
       ) : (
@@ -1092,12 +1092,12 @@ const PrescriptionMedicineView: React.FC = () => {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-bold text-[#4A3540] truncate">{v.name}</span>
-                    <span className="text-xs text-[#D96B84] font-semibold tabular-nums">
+                    <span className="text-sm text-[#D96B84] font-semibold tabular-nums">
                       · {v.timeStr}
                     </span>
                   </div>
                   {v.dosageNote && (
-                    <p className="text-xs text-[#7A6170] mt-0.5">{v.dosageNote}</p>
+                    <p className="text-sm text-[#7A6170] mt-0.5">{v.dosageNote}</p>
                   )}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
@@ -1142,21 +1142,21 @@ const PrescriptionMedicineView: React.FC = () => {
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="Nhập tên trên đơn của bác sĩ"
-            className="min-h-[44px] rounded-xl liquid-glass-input px-3 text-xs text-[#4A3540]"
+            className="min-h-[44px] rounded-xl liquid-glass-input px-3 text-sm text-[#4A3540]"
           />
           <input
             type="text"
             value={newDose}
             onChange={(e) => setNewDose(e.target.value)}
             placeholder="Ghi chú cách uống bác sĩ dặn"
-            className="min-h-[44px] rounded-xl liquid-glass-input px-3 text-xs text-[#4A3540]"
+            className="min-h-[44px] rounded-xl liquid-glass-input px-3 text-sm text-[#4A3540]"
           />
           <div className="flex gap-2">
             <input
               type="time"
               value={newTime}
               onChange={(e) => setNewTime(e.target.value)}
-              className="flex-1 min-h-[44px] rounded-xl liquid-glass-input px-2 text-xs text-[#4A3540]"
+              className="flex-1 min-h-[44px] rounded-xl liquid-glass-input px-2 text-sm text-[#4A3540]"
             />
             <button
               type="submit"
@@ -1201,7 +1201,7 @@ const BabyNamesDedicatedView: React.FC = () => {
         <button
           type="button"
           onClick={handleShareList}
-          className="min-h-[44px] px-3.5 rounded-2xl liquid-glass-btn text-[#C95B75] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+          className="min-h-[44px] px-3.5 rounded-2xl liquid-glass-btn text-[#C95B75] text-sm font-semibold flex items-center gap-1.5 cursor-pointer"
         >
           <Share2 className="w-3.5 h-3.5" />
           <span>{copiedMsg ? 'Đã sao chép!' : 'Chia sẻ với người thân'}</span>
@@ -1221,7 +1221,7 @@ const BabyNamesDedicatedView: React.FC = () => {
               key={g.id}
               type="button"
               onClick={() => setFilterGender(g.id as typeof filterGender)}
-              className={`relative shrink-0 min-h-[44px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+              className={`relative shrink-0 min-h-[44px] px-4 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 active ? 'text-[#C95B75] font-bold' : 'text-[#6E5563]'
               }`}
             >
@@ -1249,11 +1249,11 @@ const BabyNamesDedicatedView: React.FC = () => {
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold text-[#4A3540]">{item.name}</span>
-                  <span className="text-xs text-[#7A6170]">
+                  <span className="text-sm text-[#7A6170]">
                     · {item.gender === 'girl' ? 'Bé gái' : item.gender === 'boy' ? 'Bé trai' : 'Cả hai'}
                   </span>
                 </div>
-                <p className="text-xs text-[#7A6170] mt-0.5">{item.meaning}</p>
+                <p className="text-sm text-[#7A6170] mt-0.5">{item.meaning}</p>
               </div>
               <button
                 type="button"
@@ -1298,7 +1298,7 @@ const DoctorQuestionsDedicatedView: React.FC = () => {
           value={qText}
           onChange={(e) => setQText(e.target.value)}
           placeholder="Nhập câu hỏi mẹ muốn hỏi bác sĩ..."
-          className="flex-1 min-h-[44px] rounded-2xl liquid-glass-input px-4 text-xs text-[#4A3540]"
+          className="flex-1 min-h-[44px] rounded-2xl liquid-glass-input px-4 text-sm text-[#4A3540]"
         />
         <button
           type="submit"
@@ -1321,7 +1321,7 @@ const DoctorQuestionsDedicatedView: React.FC = () => {
           >
             <div>
               <p
-                className={`text-xs font-semibold ${
+                className={`text-sm font-semibold ${
                   q.answered ? 'line-through text-[#7A6170]' : 'text-[#4A3540]'
                 }`}
               >
@@ -1452,7 +1452,7 @@ const ExercisesDedicatedView: React.FC = () => {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm font-bold text-[#4A3540]">{activeEx.title}</p>
-            <p className="text-xs text-[#7A6170]">{activeEx.trimesterText}</p>
+            <p className="text-sm text-[#7A6170]">{activeEx.trimesterText}</p>
           </div>
           <div className="text-right">
             <span className="text-lg font-bold text-[#D96B84] tabular-nums">
@@ -1461,9 +1461,9 @@ const ExercisesDedicatedView: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-xs text-[#7A6170]">{activeEx.benefits}</p>
+        <p className="text-sm text-[#7A6170]">{activeEx.benefits}</p>
 
-        <ol className="space-y-1.5 text-xs text-[#4A3540] list-decimal list-inside">
+        <ol className="space-y-1.5 text-sm text-[#4A3540] list-decimal list-inside">
           {activeEx.steps.map((st, i) => (
             <li key={i}>{st}</li>
           ))}

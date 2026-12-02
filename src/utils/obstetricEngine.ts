@@ -277,6 +277,68 @@ export function classifyOgtt(
   };
 }
 
+// --- Doppler động mạch rốn ---
+
+export const DOPPLER_UMB_SD_HIGH = 3.0; // TODO: cần bác sĩ duyệt
+export const DOPPLER_UMB_PI_HIGH = 1.4; // TODO: cần bác sĩ duyệt
+
+export interface DopplerFlag {
+  abnormal: boolean;
+  message: string;
+}
+
+/** Chỉ đánh giá ngưỡng khi tuần thai >= 30; sớm hơn tỉ lệ S/D tự nhiên cao hơn. */
+export function flagUmbilicalDoppler(
+  gaWeeks: number,
+  umbASd?: number,
+  umbAPi?: number
+): DopplerFlag {
+  if (gaWeeks < 30) return { abnormal: false, message: '' };
+  const sdHigh = umbASd !== undefined && umbASd >= DOPPLER_UMB_SD_HIGH;
+  const piHigh = umbAPi !== undefined && umbAPi >= DOPPLER_UMB_PI_HIGH;
+  if (sdHigh || piHigh) {
+    const parts: string[] = [];
+    if (sdHigh) parts.push(`S/D = ${umbASd}`);
+    if (piHigh) parts.push(`PI = ${umbAPi}`);
+    return {
+      abnormal: true,
+      message: `Chỉ số Doppler (${parts.join(', ')}) chạm hoặc vượt ngưỡng tham khảo. Mẹ hãy trao đổi với bác sĩ trong lần khám tới.`,
+    };
+  }
+  return { abnormal: false, message: '' };
+}
+
+// --- Xét nghiệm nước tiểu ---
+
+export type UrineDipstickLevel = 'neg' | 'trace' | '1+' | '2+' | '3+' | '4+';
+
+export interface UrineFlag {
+  proteinPositive: boolean;
+  glucosePositive: boolean;
+  message: string;
+}
+
+const URINE_POSITIVE_LEVELS: UrineDipstickLevel[] = ['1+', '2+', '3+', '4+'];
+
+export function flagUrineDipstick(
+  protein?: UrineDipstickLevel,
+  glucose?: UrineDipstickLevel
+): UrineFlag {
+  const proteinPositive = protein !== undefined && URINE_POSITIVE_LEVELS.includes(protein);
+  const glucosePositive = glucose !== undefined && URINE_POSITIVE_LEVELS.includes(glucose);
+  if (proteinPositive || glucosePositive) {
+    const parts: string[] = [];
+    if (proteinPositive) parts.push(`protein ${protein}`);
+    if (glucosePositive) parts.push(`glucose ${glucose}`);
+    return {
+      proteinPositive,
+      glucosePositive,
+      message: `Xét nghiệm nước tiểu (${parts.join(', ')}) có kết quả dương tính. Mẹ hãy trao đổi với bác sĩ để được đánh giá thêm.`,
+    };
+  }
+  return { proteinPositive: false, glucosePositive: false, message: '' };
+}
+
 export interface PreeclampsiaRiskFactors {
   firstPregnancy: boolean;
   ageOver35: boolean;

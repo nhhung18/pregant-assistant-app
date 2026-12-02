@@ -117,7 +117,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ mode }) => {
       } else {
         setImportStatus({
           ok: false,
-          msg: res.error || 'Tệp không hợp lệ hoặc không đúng định dạng sao lưu của An Tâm.',
+          msg: res.error || 'Tệp không hợp lệ hoặc không đúng định dạng sao lưu của MD Care.',
         });
       }
       if (e.target) e.target.value = '';

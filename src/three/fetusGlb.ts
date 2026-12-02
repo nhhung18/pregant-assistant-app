@@ -41,13 +41,15 @@ export function loadFetusManifest(): Promise<FetusGlbEntry[]> {
   if (!manifestPromise) {
     manifestPromise = fetch(MANIFEST_URL, { cache: 'no-cache' })
       .then(async (r) => {
-        if (!r.ok) return [];
+        console.log('[fetusGlb] manifest status:', r.status, 'content-type:', r.headers.get('content-type'));
+        if (!r.ok) { console.warn('[fetusGlb] manifest not ok'); return []; }
         const ct = r.headers.get('content-type') ?? '';
-        if (!ct.includes('json')) return []; // SPA fallback trả index.html
+        if (!ct.includes('json')) { console.warn('[fetusGlb] manifest wrong content-type:', ct); return []; }
         const j = await r.json();
+        console.log('[fetusGlb] manifest loaded:', j);
         return Array.isArray(j?.models) ? (j.models as FetusGlbEntry[]) : [];
       })
-      .catch(() => []);
+      .catch((err) => { console.error('[fetusGlb] manifest fetch error:', err); return []; });
   }
   return manifestPromise;
 }
@@ -82,6 +84,38 @@ export async function loadGlbFetus(entry: FetusGlbEntry): Promise<LoadedGlbFetus
   if (entry.rotation) model.rotation.set(...entry.rotation);
   root.add(model);
 
+  // Thu thập tâm của từng mesh để tính median, loại bỏ outlier
+  const meshBoxes: { mesh: THREE.Mesh; box: THREE.Box3; center: THREE.Vector3 }[] = [];
+  model.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const box = new THREE.Box3().setFromObject(mesh);
+    if (!box.isEmpty()) {
+      meshBoxes.push({ mesh, box, center: box.getCenter(new THREE.Vector3()) });
+    }
+  });
+
+  // Tính median center để phát hiện outlier
+  if (meshBoxes.length > 1) {
+    const xs = meshBoxes.map(m => m.center.x).sort((a, b) => a - b);
+    const ys = meshBoxes.map(m => m.center.y).sort((a, b) => a - b);
+    const zs = meshBoxes.map(m => m.center.z).sort((a, b) => a - b);
+    const mid = Math.floor(meshBoxes.length / 2);
+    const medianCenter = new THREE.Vector3(xs[mid], ys[mid], zs[mid]);
+
+    // Tính khoảng cách trung bình từ median
+    const dists = meshBoxes.map(m => m.center.distanceTo(medianCenter));
+    const avgDist = dists.reduce((a, b) => a + b, 0) / dists.length || 1;
+
+    // Ẩn mesh nằm quá xa (5× trung bình) — đèn/camera/môi trường bị xuất nhầm
+    meshBoxes.forEach(({ mesh, center }, i) => {
+      if (center.distanceTo(medianCenter) > avgDist * 5) {
+        console.warn('[fetusGlb] ẩn mesh ngoại lệ:', mesh.name, 'center:', center.toArray().map(v => v.toFixed(1)));
+        mesh.visible = false;
+      }
+    });
+  }
+
   model.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
@@ -103,7 +137,13 @@ export async function loadGlbFetus(entry: FetusGlbEntry): Promise<LoadedGlbFetus
   }
 
   root.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(root);
+  // Tính bounds chỉ từ mesh visible (đã lọc outlier)
+  const box = new THREE.Box3();
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (mesh.isMesh && mesh.visible) box.expandByObject(mesh);
+  });
+  if (box.isEmpty()) new THREE.Box3().setFromObject(root); // fallback
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   const cordAnchor = entry.cordAnchor

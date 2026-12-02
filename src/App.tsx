@@ -244,12 +244,12 @@ export default function App() {
               >
                 <img
                   src={LOGO_URL}
-                  alt="Logo An Tâm"
+                  alt="Logo MD Care"
                   className="w-10 h-10 rounded-2xl object-cover shadow-sm border border-white/80 shrink-0 group-hover:scale-105 transition-transform"
                 />
                 <div className="leading-tight">
                   <span className="block text-base font-bold tracking-tight text-[#4A3540] whitespace-nowrap">
-                    An Tâm
+                    MD Care
                   </span>
                   <span className="block text-[10px] font-medium text-[#7A6170] whitespace-nowrap">
                     Trợ lý thai kỳ
@@ -329,7 +329,7 @@ export default function App() {
                     <div className="flex items-center gap-3 min-w-0">
                       <img
                         src={LOGO_URL}
-                        alt="Logo An Tâm"
+                        alt="Logo MD Care"
                         className="w-11 h-11 rounded-2xl object-cover shadow-sm border border-white/80 shrink-0"
                       />
                       <div className="min-w-0">
@@ -451,7 +451,7 @@ export default function App() {
 
                 <div className="pt-4 border-t border-white/55 text-center">
                   <p className="text-[11px] font-medium text-[#7A6170]">
-                    An Tâm · Phiên bản 2.0
+                    MD Care · Phiên bản 2.0
                   </p>
                 </div>
               </motion.aside>
@@ -510,7 +510,7 @@ export default function App() {
 
         {/* MAIN CONTENT CONTAINER (No footer per User Request 1) */}
         <div className="flex-1 flex flex-col">
-          <main className={`flex-1 w-full mx-auto overflow-x-clip ${isNotificationsFullScreen ? 'max-w-none px-0 pt-0 pb-0' : 'max-w-6xl px-4 sm:px-6 pt-5 pb-32'}`}>
+          <main className={`flex-1 w-full mx-auto overflow-x-clip ${isNotificationsFullScreen ? 'max-w-none px-0 pt-0 pb-0' : 'max-w-6xl px-4 sm:px-6 pt-5 pb-0'}`}>
             <AnimatePresence mode="wait" initial={false}>
               {selectedArticleId ? (
                 <motion.div
